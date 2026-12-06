@@ -36,7 +36,7 @@ The default parameters for filtering and truncation were validated with the help
 
 In addition to that, you need to fit the metadata-parameters to your data. Please change the names of the used metadata-columns according to your information.
 Take special care of the "remove-columns" information. Here you can add the columns you don't want to have analyzed or the workflow can't anlyse. This can happen when
-all of the values in one column are unique or all the same. You should also look out for the information under "metadata-parameters" and "songbird" as well as "ancom".
+all of the values in one column are unique or all the same. Check the settings under "metadata-parameters" and "ancom".
 In every case you have to specify the column names based on your own data.
 
 If your metadata is not containing numeric values, please use the "reduced-analysis" option in the config file to run the workflow, as the workflow is currently not able to run only on categorical metadata for the full analysis version. We are going to fix that in the future.

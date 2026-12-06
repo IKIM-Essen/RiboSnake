@@ -343,7 +343,6 @@ if config["longitudinal"] == False:
             "results/{date}/visual/unzipped",
             "results/{date}/visual/report/multiqc.html",
             "results/{date}/visual/absolute-taxabar-plot.html",
-            "results/{date}/out/qurro_plot",
             "results/{date}/visual/report/rank-abundance/plots",
             "results/{date}/visual/allfilter.html",
             "results/{date}/visual/report/empress-community",
@@ -436,7 +435,6 @@ if config["longitudinal"] == True:
             "results/{date}/visual/unzipped",
             "results/{date}/visual/report/multiqc.html",
             "results/{date}/visual/absolute-taxabar-plot.html",
-            "results/{date}/out/qurro_plot",
             "results/{date}/visual/report/feature",
             "results/{date}/visual/report/accuracy",
             "results/{date}/visual/report/volatility",
@@ -575,7 +573,6 @@ rule zip_report:
         "results/{date}/out/table.from_biom_w_taxonomy-featcount.txt",
         "results/{date}/visual/absolute-taxabar-plot.html",
         "results/{date}/out/kraken.tar.gz",
-        "results/{date}/out/qurro_plot/",
         "results/{date}/visual/report/rank-abundance/plots",
         "results/{date}/visual/allfilter.html",
         expand(

@@ -1,3 +1,18 @@
+rule validate_metadata:
+    input:
+        sample_tsv="config/pep/sample.tsv",
+        sample_info="config/pep/sample_info.txt",
+    output:
+        touch("results/validate_metadata.ok"),
+    priority: 1000
+    log:
+        "logs/validate_metadata.log",
+    conda:
+        "../envs/python.yaml"
+    script:
+        "../scripts/validate_metadata.py"
+
+
 rule get_database:
     output:
         genomic=temp("resources/ref-genome.fna.gz"),
