@@ -53,3 +53,48 @@ Database URLs and some legacy tool requirements are not content locks. Preserve 
 `notebook-report: true` adds the complete notebook review to native reports and result archives. It defaults to `false`; the explicit `notebook_review` target remains available in either case. `notebook-top-taxa` defaults to 12 and accepts integers from 1 through 30. `notebook-context` is an optional visible study or demonstration label, limited to 160 characters.
 
 These are display settings. Other taxa retain their full contribution in an explicit Other group; source tables and scientific parameters are unchanged. The review reads existing level-6 tables from before the separate mitochondria/chloroplast exclusion and labels sequence counts accordingly. See [notebook graphics](../docs/notebook-review.md) for output files, denominators and validation scope.
+
+## Optional species evidence for 341F/805R
+
+`species-evidence.enabled` defaults to `false`. The explicit overlay
+[`species-evidence-v3v4.yaml`](species-evidence-v3v4.yaml) enables evidence from
+complete merged V3–V4 ASVs and points to the bundled, bounded reference panel.
+Use a new run identifier and output directory for this scientific preprocessing
+change. With your project inputs configured, an explicit evidence run is:
+
+```bash
+snakemake --profile profiles/local --cores 16 \
+  --configfile config/my-run.yaml config/species-evidence-v3v4.yaml \
+  -- species_evidence
+```
+
+Enabling this feature requires paired-end `DADA2`, the exact configured
+341F/805R primer strings, and `dada2-paired.trim-left-f: 0` plus
+`trim-left-r: 0`. Its separate Cutadapt rule removes both anchored primers before
+DADA2, allows substitutions at error rate 0.1, forbids indels, and discards a pair
+when either mate lacks its primer. Choose DADA2 truncation lengths from the
+actual quality profiles and retain enough overlap for the full merged insert.
+Existing read-quality, abundance-filtering, and minimum-overlap settings remain
+explicit inputs to the analysis.
+
+The three reference settings are `reference-fasta`, `reference-taxonomy`, and
+`manifest`, all inside `species-evidence`. Paths are relative to the run's working
+directory. They are declared workflow inputs; the resolver checks their content
+hashes, assay declaration, and allowed sequence lengths. It compares every exact
+reference match to the observed full amplicon. The supplied panel has bounded
+coverage and no assay validation, so it can produce reference candidates and
+unresolved groups without authorizing a species-level report.
+
+The configured metadata file supplies the expected sample identifiers. A sample
+omitted by upstream filtering is reported as absent from the export with an
+unknown count; it is not assigned a zero or treated as a negative result. The
+evidence records identifiers and the metadata file's hash, without copying its
+other fields into the new report.
+
+The evidence directory is `results/<run_date>/visual/report/species-evidence/`,
+with `index.html`, `feature-evidence.tsv`, `sample-evidence.tsv`, and
+`evidence.json`. When enabled, normal reports and archives include the directory.
+The effective configuration and archived execution logs record the producing run.
+The ordinary taxonomy tables and notebook remain at their existing level-6
+definition. See [species evidence](../docs/species-evidence.md) for the reference
+contract, interpretation, and scientific validation limits.

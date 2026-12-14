@@ -1,0 +1,18 @@
+# Explicit overlay for a new paired DADA2 run using 341F/805R reads.
+# This enables anchored primer removal before DADA2 and preserves the complete
+# merged primer-excluded insert. Choose truncation from the run's quality data;
+# this overlay does not set read-quality thresholds or change min-overlap.
+# The bundled bounded panel supplies candidates only; it has no assay validation.
+Modus: DADA2
+datatype: SampleData[PairedEndSequencesWithQuality]
+primertrimming:
+  forward: CCTACGGGNGGCWGCAG
+  reverse: GACTACHVGGGTATCTAATCC
+dada2-paired:
+  trim-left-f: 0
+  trim-left-r: 0
+species-evidence:
+  enabled: true
+  reference-fasta: resources/species/v3v4-pathogen-pilot-20261214/references.fasta
+  reference-taxonomy: resources/species/v3v4-pathogen-pilot-20261214/taxonomy.tsv
+  manifest: resources/species/v3v4-pathogen-pilot-20261214/manifest.json

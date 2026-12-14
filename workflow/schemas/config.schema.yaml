@@ -32,6 +32,37 @@ required:
 - dada2-single
 - longitudinal-params
 properties:
+  species-evidence:
+    type: object
+    additionalProperties: false
+    default:
+      enabled: false
+    description: Optional complete 341F/805R ASV evidence. Enabling this also removes both anchored primers before paired DADA2.
+    properties:
+      enabled:
+        type: boolean
+        default: false
+      reference-fasta:
+        type: string
+        minLength: 1
+      reference-taxonomy:
+        type: string
+        minLength: 1
+      manifest:
+        type: string
+        minLength: 1
+    allOf:
+    - if:
+        properties:
+          enabled:
+            const: true
+        required:
+        - enabled
+      then:
+        required:
+        - reference-fasta
+        - reference-taxonomy
+        - manifest
   notebook-report:
     type: boolean
     default: false

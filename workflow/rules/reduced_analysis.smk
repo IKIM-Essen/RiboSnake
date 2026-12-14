@@ -617,6 +617,7 @@ if config["Modus"] == "DADA2":
     rule snakemake_report:
         input:
             get_notebook_report_inputs,
+            get_species_report_inputs,
             "results/{date}/out/config_parameters.html",
             "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/heatmap_binary.html",
@@ -642,6 +643,7 @@ if config["Modus"] == "DADA2":
     rule zip_report:
         input:
             get_notebook_report_inputs,
+            get_species_report_inputs,
             "results/{date}/visual/table-cluster-lengthfilter.qzv",
             "results/{date}/visual/rooted-tree.qza",
             "results/{date}/out/taxonomy.qza",
@@ -784,6 +786,7 @@ if config["Modus"] == "reduced":
     rule snakemake_report:
         input:
             get_notebook_report_inputs,
+            get_species_report_inputs,
             "results/{date}/out/config_parameters.html",
             "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/report/taxa_collapsed_absolute.tsv",
@@ -836,6 +839,7 @@ if config["Modus"] == "reduced":
     rule zip_report:
         input:
             get_notebook_report_inputs,
+            get_species_report_inputs,
             "results/{date}/visual/table-cluster-lengthfilter.qzv",
             "results/{date}/visual/rooted-tree.qza",
             "results/{date}/out/taxonomy.qza",
