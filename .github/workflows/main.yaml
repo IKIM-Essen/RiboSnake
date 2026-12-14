@@ -21,7 +21,6 @@ jobs:
     timeout-minutes: 15
     env:
       RIBOSNAKE_SKIP_KERNEL_TESTS: '0'
-      RIBOSNAKE_NOTEBOOK_ARTIFACT_DIR: ${{ runner.temp }}/ribosnake-notebook-example
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -42,6 +41,8 @@ jobs:
         run: python -m compileall -q workflow/scripts .tests
 
       - name: Test native DAG, execution, restart, and report contracts
+        env:
+          RIBOSNAKE_NOTEBOOK_ARTIFACT_DIR: ${{ runner.temp }}/ribosnake-notebook-example
         run: python -m unittest discover -s .tests -p 'test_*.py' -v
 
       - name: Lint native workflow in all three modes
