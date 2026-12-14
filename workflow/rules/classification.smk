@@ -24,9 +24,12 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
         output:
             table="results/{date}/out/table-cluster.qza",
             seqs="results/{date}/out/seq-cluster.qza",
+        threads: config["threads"]
         params:
             perc_identity=config["clustering"]["perc-identity"],
-            threads=config["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads, config["threads"], "threads"
+            ),
         log:
             "logs/{date}/classification/de-novo-clustering.log",
         conda:
@@ -50,11 +53,14 @@ rule classification:
     output:
         tax="results/{date}/out/taxonomy.qza",
         search="results/{date}/out/blast-search-results.qza",
+    threads: config["threads"]
     params:
         perc_identity=config["classification"]["perc-identity"],
         maxaccepts=config["classification"]["maxaccepts"],
         maxrejects=config["classification"]["maxrejects"],
-        threads=config["threads"],
+        threads=lambda wildcards, threads: require_tool_threads(
+            threads, config["threads"], "threads"
+        ),
         query_cov=config["classification"]["query-cov"],
         min_consensus=config["classification"]["min-consensus"],
     log:
@@ -85,6 +91,11 @@ rule phylogenetic_tree:
         masked_alignment="results/{date}/out/masked-aligned-rep-seqs.qza",
         tree="results/{date}/visual/unrooted-tree.qza",
         rooted_tree="results/{date}/visual/rooted-tree.qza",
+    threads: config["threads"]
+    params:
+        threads=lambda wildcards, threads: require_tool_threads(
+            threads, config["threads"], "threads"
+        ),
     log:
         "logs/{date}/classification/phylogenetic-tree.log",
     conda:
@@ -92,7 +103,7 @@ rule phylogenetic_tree:
     shell:
         "qiime phylogeny align-to-tree-mafft-fasttree "
         "--i-sequences {input} "
-        "--p-n-threads auto "
+        "--p-n-threads {params.threads} "
         "--o-alignment {output.alignment} "
         "--o-masked-alignment {output.masked_alignment} "
         "--o-tree {output.tree} "

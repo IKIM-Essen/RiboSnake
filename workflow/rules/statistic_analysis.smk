@@ -19,7 +19,8 @@ rule alpha:
 
 rule alpha_significance:
     input:
-        "results/{date}/out/alpha-diversity-{metric}-{diversity}.qza",
+        alpha="results/{date}/out/alpha-diversity-{metric}-{diversity}.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/alpha-significance-{metric}-{diversity}.qzv",
     log:
@@ -28,19 +29,19 @@ rule alpha_significance:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime diversity alpha-group-significance "
-        "--i-alpha-diversity {input} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--i-alpha-diversity {input.alpha} "
+        "--m-metadata-file {input.metadata:q} "
         "--o-visualization {output} "
         "--verbose 2> {log} "
 
 
 rule alpha_correlation:
     input:
-        "results/{date}/out/alpha-diversity-{metric}-{diversity}.qza",
+        alpha="results/{date}/out/alpha-diversity-{metric}-{diversity}.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/alpha-correlation-{metric}-{diversity}.qzv",
     params:
-        metadata="config/pep/sample.tsv",
         method=config["diversity"]["alpha"]["correlation-method"],
     log:
         "logs/{date}/visualisation/alpha-correlation-{metric}-{diversity}.log",
@@ -48,8 +49,8 @@ rule alpha_correlation:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime diversity alpha-correlation "
-        "--i-alpha-diversity {input} "
-        "--m-metadata-file {params.metadata} "
+        "--i-alpha-diversity {input.alpha} "
+        "--m-metadata-file {input.metadata:q} "
         "--p-method {params.method} "
         "--p-intersect-ids "
         "--o-visualization {output} "
@@ -61,10 +62,15 @@ rule beta:
         "results/{date}/out/average-rarefied-table.qza",
     output:
         "results/{date}/out/beta-diversity-{metric}-normal.qza",
+    threads: config["diversity"]["beta"]["diversity-n-jobs"]
     params:
         metric="{metric}",
         pseudocount=config["diversity"]["beta"]["diversity-pseudocount"],
-        n_jobs=config["diversity"]["beta"]["diversity-n-jobs"],
+        n_jobs=lambda wildcards, threads: require_tool_threads(
+            threads,
+            config["diversity"]["beta"]["diversity-n-jobs"],
+            "diversity.beta.diversity-n-jobs",
+        ),
     log:
         "logs/{date}/visualisation/beta-diversity-{metric}.log",
     conda:
@@ -81,7 +87,8 @@ rule beta:
 
 rule beta_significance:
     input:
-        "results/{date}/out/beta-diversity-{metric}-{diversity}.qza",
+        matrix="results/{date}/out/beta-diversity-{metric}-{diversity}.qza",
+        metadata=SAMPLE_SHEET,
     output:
         out="results/{date}/visual/beta-significance-{metric}-{diversity}-{metadata_column}.qzv",
     params:
@@ -92,8 +99,8 @@ rule beta_significance:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime diversity beta-group-significance "
-        "--i-distance-matrix {input} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--i-distance-matrix {input.matrix} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-column {wildcards.metadata_column} "
         "--o-visualization {output.out} "
         "--verbose 2> {log}"
@@ -101,12 +108,12 @@ rule beta_significance:
 
 rule beta_correlation:
     input:
-        "results/{date}/out/beta-diversity-{metric}-{diversity}.qza",
+        matrix="results/{date}/out/beta-diversity-{metric}-{diversity}.qza",
+        metadata=SAMPLE_SHEET,
     output:
         distance_matrix="results/{date}/out/beta-correlation-{metric}-{diversity}-{metadata_column}.qza",
         mantel_scatter_vis="results/{date}/visual/beta-correlation-scatter-{metric}-{diversity}-{metadata_column}.qzv",
     params:
-        metadata_file="config/pep/sample.tsv",
         method=config["diversity"]["beta"]["correlation-method"],
         permutations=config["diversity"]["beta"]["correlation-permutations"],
         metadata="{metadata_column}",
@@ -116,8 +123,8 @@ rule beta_correlation:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime diversity beta-correlation "
-        "--i-distance-matrix {input} "
-        "--m-metadata-file {params.metadata_file} "
+        "--i-distance-matrix {input.matrix} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-column {wildcards.metadata_column} "
         "--p-method {params.method} "
         "--p-permutations {params.permutations} "
@@ -154,9 +161,12 @@ rule beta_phylogeny:
         phylogeny="results/{date}/visual/rooted-tree.qza",
     output:
         "results/{date}/out/beta-diversity-{metric}-phylogenetic.qza",
+    threads: config["threads"]
     params:
         metrics="{metric}",
-        threads=config["threads"],
+        threads=lambda wildcards, threads: require_tool_threads(
+            threads, config["threads"], "threads"
+        ),
         variance_adjusted=config["diversity"]["beta"]["phylogeny-variance-adjusted"],
     log:
         "logs/{date}/visualisation/beta-phylogeny-{metric}.log",
@@ -191,18 +201,17 @@ rule PCoA:
 
 rule emperor:
     input:
-        "results/{date}/visual/beta-pcoa-{metric}-{diversity}.qza",
+        pcoa="results/{date}/visual/beta-pcoa-{metric}-{diversity}.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/emperor-{metric}-{diversity}.qzv",
-    params:
-        metadata="config/pep/sample.tsv",
     log:
         "logs/{date}/visualisation/emperor-{metric}-{diversity}.log",
     conda:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime emperor plot "
-        "--i-pcoa {input} "
-        "--m-metadata-file {params.metadata} "
+        "--i-pcoa {input.pcoa} "
+        "--m-metadata-file {input.metadata:q} "
         "--o-visualization {output} "
         "--verbose 2> {log} "

@@ -17,3 +17,11 @@
 !.github
 !.github/**
 !contributions
+!docs
+!docs/**
+!profiles
+!profiles/**
+__pycache__/
+*.py[cod]
+.snakemake/
+.pytest_cache/

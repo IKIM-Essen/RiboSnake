@@ -6,10 +6,11 @@ import plotly.graph_objects as go
 from pylab import savefig
 import sys
 
-
 sys.stderr = open(snakemake.log[0], "w")
 
-df = pd.read_csv(str(snakemake.input), delimiter="\t", header=1, index_col="taxonomy")
+df = pd.read_csv(
+    str(snakemake.input.table), delimiter="\t", header=1, index_col="taxonomy"
+)
 df.drop("#OTU ID", axis=1, inplace=True)
 df_reduced = df.groupby(df.index).sum()
 species = df_reduced.index.unique()
@@ -25,7 +26,7 @@ df_reduced_second.replace(-np.inf, 0, inplace=True)
 df_log10 = np.log10(df_reduced_second)
 
 metadata = pd.read_csv(
-    str(snakemake.params.metadata), delimiter="\t", header=0, index_col="sample-ID"
+    str(snakemake.input.metadata), delimiter="\t", header=0, index_col="sample-ID"
 )
 metadata.drop("#q2:types", axis=0, inplace=True)
 

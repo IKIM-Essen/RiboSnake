@@ -205,7 +205,8 @@ rule demux_stats:
 
 rule taxa_heatmap:
     input:
-        "results/{date}/out/taxa_collapsed.qza",
+        table="results/{date}/out/taxa_collapsed.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/heatmap.qzv",
     params:
@@ -217,8 +218,8 @@ rule taxa_heatmap:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime feature-table heatmap "
-        "--i-table {input} "
-        "--m-sample-metadata-file config/pep/sample.tsv "
+        "--i-table {input.table} "
+        "--m-sample-metadata-file {input.metadata:q} "
         "--m-sample-metadata-column {params.metadata} "
         "--p-cluster {params.cluster} "
         "--o-visualization {output} "
@@ -229,6 +230,7 @@ rule taxa_barplot:
     input:
         table="results/{date}/out/table-taxa-filtered.qza",  #"results/{date}/out/table-cluster-filtered.qza",
         taxonomy="results/{date}/out/taxonomy.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/taxa-bar-plots.qzv",
     log:
@@ -239,7 +241,7 @@ rule taxa_barplot:
         "qiime taxa barplot "
         "--i-table {input.table} "
         "--i-taxonomy {input.taxonomy} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--m-metadata-file {input.metadata:q} "
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
@@ -280,6 +282,7 @@ rule rarefaction:
     input:
         table="results/{date}/out/table-taxa-filtered.qza",
         phylogeny="results/{date}/visual/rooted-tree.qza",
+        metadata=SAMPLE_SHEET,
     output:
         alpha="results/{date}/visual/alpha-rarefaction.qzv",
         beta="results/{date}/visual/beta-rarefaction.qzv",
@@ -297,7 +300,7 @@ rule rarefaction:
         "--i-table {input.table} "
         "--i-phylogeny {input.phylogeny} "
         "--p-max-depth {params.max_depth} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--m-metadata-file {input.metadata:q} "
         "--o-visualization {output.alpha} "
         "--verbose 2> {log} \n"
         "qiime diversity beta-rarefaction "
@@ -305,7 +308,7 @@ rule rarefaction:
         "--i-phylogeny {input.phylogeny} "
         "--p-metric {params.metric} "
         "--p-clustering-method {params.clustering_method} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--m-metadata-file {input.metadata:q} "
         "--p-sampling-depth {params.sampling_depth} "
         "--o-visualization {output.beta} "
         "--verbose 2> {log}"
@@ -314,6 +317,7 @@ rule rarefaction:
 rule gneiss:
     input:
         table="results/{date}/out/taxa_collapsed.qza",
+        metadata=SAMPLE_SHEET,
     output:
         tree="results/{date}/out/hirarchy_gneiss.qza",
         heatmap_gneiss="results/{date}/visual/heatmap_gneiss.qzv",
@@ -325,13 +329,12 @@ rule gneiss:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime gneiss correlation-clustering "
-        "--i-table {input} "
+        "--i-table {input.table} "
         "--o-clustering {output.tree} \n"
-
         "qiime gneiss dendrogram-heatmap "
-        "--i-table {input} "
+        "--i-table {input.table} "
         "--i-tree {output.tree} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-column {params.metadata} "
         "--p-color-map seismic "
         "--o-visualization {output.heatmap_gneiss} "
@@ -409,7 +412,8 @@ rule binary_heatmap:
 
 rule absolute_taxa:
     input:
-        "results/{date}/out/table.from_biom_w_taxonomy-featcount.txt",
+        table="results/{date}/out/table.from_biom_w_taxonomy-featcount.txt",
+        metadata=SAMPLE_SHEET,
     output:
         report(
             "results/{date}/visual/absolute-taxabar-plot.html",
@@ -419,7 +423,6 @@ rule absolute_taxa:
         ),
     params:
         samplename=config["metadata-parameters"]["absolute-taxa-name"],
-        metadata="config/pep/sample.tsv",
     log:
         "logs/{date}/visualisation/absolute_taxabarplot.log",
     conda:
@@ -430,24 +433,24 @@ rule absolute_taxa:
 
 rule ancom:
     input:
-        "results/{date}/out/taxa_collapsed.qza",
+        table="results/{date}/out/taxa_collapsed.qza",
+        metadata=SAMPLE_SHEET,
     output:
         pseudocount_table="results/{date}/out/pseudocount_table-{metadata_column}.qza",
         ancom_output="results/{date}/visual/ancom-{metadata_column}.qzv",
     params:
         metadata_column="{metadata_column}",
-        metadata_file="config/pep/sample.tsv",
     log:
         "logs/{date}/visualisation/ancom-{metadata_column}.log",
     conda:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime composition add-pseudocount "
-        "--i-table {input} "
+        "--i-table {input.table} "
         "--o-composition-table {output.pseudocount_table} \n"
         "qiime composition ancom "
         "--i-table {output.pseudocount_table} "
-        "--m-metadata-file {params.metadata_file} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-column {params.metadata_column} "
         "--o-visualization {output.ancom_output} "
         "--verbose 2> {log}"
@@ -662,21 +665,20 @@ rule empress_tree:
     input:
         tree="results/{date}/visual/rooted-tree.qza",
         table="results/{date}/out/table-cluster-filtered.qza",
+        metadata=SAMPLE_SHEET,
+        taxonomy="results/{date}/out/taxonomy.qza",
     output:
         "results/{date}/visual/empress-community.qzv",
     log:
         "logs/{date}/visualisation/empress-treeviewer.log",
-    params:
-        metadata="config/pep/sample.tsv",
-        taxonomy="results/{date}/out/taxonomy.qza",
     conda:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime empress community-plot "
         "--i-tree {input.tree} "
         "--i-feature-table {input.table} "
-        "--m-sample-metadata-file {params.metadata} "
-        "--m-feature-metadata-file {params.taxonomy} "
+        "--m-sample-metadata-file {input.metadata:q} "
+        "--m-feature-metadata-file {input.taxonomy} "
         "--p-filter-extra-samples "
         "--p-filter-missing-features "
         "--o-visualization {output} "
@@ -684,7 +686,7 @@ rule empress_tree:
 
 rule include_metadata:
     input:
-        "config/pep/sample.tsv",
+        SAMPLE_SHEET,
     output:
         report(
             "results/{date}/visual/report/sample.tsv",
@@ -696,4 +698,4 @@ rule include_metadata:
     conda:
         "../envs/python.yaml"
     shell:
-        "cp {input} {output}"
+        "cp {input:q} {output:q}"

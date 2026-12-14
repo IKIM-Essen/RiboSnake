@@ -1,3 +1,13 @@
+from snakemake.exceptions import WorkflowError
+
+if config["bowtie"] and config["datatype"] == "SampleData[SequencesWithQuality]":
+    raise WorkflowError(
+        "Single-end Bowtie host-read removal is disabled: the legacy filtering "
+        "command does not require the unmapped flag and can retain host-mapped "
+        "reads. This combination needs a separately validated scientific correction."
+    )
+
+
 if config["bowtie"] == True:
 
     rule create_bowtie_db:
@@ -5,57 +15,72 @@ if config["bowtie"] == True:
             "resources/ref-genome_upper.fna",
         output:
             dirc=directory("resources/bowtie_DB/"),
+        threads: config["threads"]
         params:
             filename="bowtie_host_DB",
-            threads=config["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads, config["threads"], "threads"
+            ),
         log:
             "logs/bowtie_db.log",
         conda:
             "../envs/python.yaml"
         shell:
-            "mkdir {output.dirc} \n"
-            "bowtie2-build {input} {output.dirc}/{params.filename} --threads {params.threads}"
+            "mkdir {output.dirc:q} \n"
+            "bowtie2-build {input:q} {output.dirc:q}/{params.filename} --threads {params.threads}"
 
     if config["datatype"] == "SampleData[PairedEndSequencesWithQuality]":
 
         rule map_sequences:
             input:
                 db="resources/bowtie_DB",
-                read1="data/{date}/{names}_L001_R1_001.fastq.gz",
-                read2="data/{date}/{names}_L001_R2_001.fastq.gz",
+                read1=lambda wildcards: get_input_read(
+                    f"{wildcards.names}_L001_R1_001.fastq.gz"
+                ),
+                read2=lambda wildcards: get_input_read(
+                    f"{wildcards.names}_L001_R2_001.fastq.gz"
+                ),
             output:
                 temp("results/{date}/out/bowtie/{names}_mapped_and_unmapped.sam"),
+            threads: config["threads"]
             params:
-                threads=config["threads"],
+                threads=lambda wildcards, threads: require_tool_threads(
+                    threads, config["threads"], "threads"
+                ),
             log:
                 "logs/{date}/bowtie/{names}_mapping.log",
             conda:
                 "../envs/python.yaml"
             shell:
-                "bowtie2 -p 8 -x {input.db}/bowtie_host_DB "
-                "-1 {input.read1} "
-                "-2 {input.read2} "
+                "bowtie2 -x {input.db:q}/bowtie_host_DB "
+                "-1 {input.read1:q} "
+                "-2 {input.read2:q} "
                 "-p {params.threads} "
-                "-S {output} "
-                "2> {log} "
+                "-S {output:q} "
+                "2> {log:q} "
 
     if config["datatype"] == "SampleData[SequencesWithQuality]":
 
         rule map_sequences:
             input:
                 db="resources/bowtie_DB",
-                read1="data/{date}/{names}_L001_R1_001.fastq.gz",
+                read1=lambda wildcards: get_input_read(
+                    f"{wildcards.names}_L001_R1_001.fastq.gz"
+                ),
             output:
                 temp("results/{date}/out/bowtie/{names}_mapped_and_unmapped.sam"),
+            threads: config["threads"]
             params:
-                threads=config["threads"],
+                threads=lambda wildcards, threads: require_tool_threads(
+                    threads, config["threads"], "threads"
+                ),
             log:
                 "logs/{date}/bowtie/{names}_mapping.log",
             conda:
                 "../envs/python.yaml"
             shell:
-                "bowtie2 -x {input.db}/bowtie_host_DB {input.read1} -p {params.threads}  -S {output} "
-                "2> {log} "
+                "bowtie2 -x {input.db:q}/bowtie_host_DB {input.read1:q} -p {params.threads}  -S {output:q} "
+                "2> {log:q} "
 
     rule sam_to_bam:
         input:
@@ -67,8 +92,7 @@ if config["bowtie"] == True:
         conda:
             "../envs/python.yaml"
         shell:
-            "samtools view -bS {input} > {output} "
-            "2> {log} "
+            "samtools view -bS {input:q} > {output:q} " "2> {log:q} "
 
     if config["datatype"] == "SampleData[PairedEndSequencesWithQuality]":
 
@@ -82,9 +106,7 @@ if config["bowtie"] == True:
             conda:
                 "../envs/python.yaml"
             shell:
-                "samtools view -b -f 12 -F 256 "
-                "{input} > {output} "
-                "2> {log} "
+                "samtools view -b -f 12 -F 256 " "{input:q} > {output:q} " "2> {log:q} "
 
         rule split_paired:
             input:
@@ -93,17 +115,25 @@ if config["bowtie"] == True:
                 read1="results/{date}/bowtie/data/{names}_L001_R1_001.fastq.gz",
                 read2="results/{date}/bowtie/data/{names}_L001_R2_001.fastq.gz",
                 sorted="results/{date}/bowtie/{names}_bothReadsUnmapped_sorted.bam",
+            # samtools fastq uses eight compression workers in addition to
+            # its main thread; sort's two threads run before this command.
+            threads: 9
+            params:
+                fastq_threads=lambda wildcards, threads: require_tool_threads(
+                    threads, 9, "samtools fastq -@ 8 plus main thread"
+                )
+                - 1,
             log:
                 "logs/{date}/bowtie/{names}_split_paired.log",
             conda:
                 "../envs/python.yaml"
             shell:
-                "samtools sort -n -m 5G -@ 2 {input} -o {output.sorted} 2> {log} \n"
-                "samtools fastq -@ 8 {output.sorted} "
-                "-1 {output.read1} "
-                "-2 {output.read2} "
+                "samtools sort -n -m 5G -@ 2 {input:q} -o {output.sorted:q} 2> {log:q} \n"
+                "samtools fastq -@ {params.fastq_threads} {output.sorted:q} "
+                "-1 {output.read1:q} "
+                "-2 {output.read2:q} "
                 "-0 /dev/null -s /dev/null -n "
-                "2> {log} "
+                "2> {log:q} "
 
     if config["datatype"] == "SampleData[SequencesWithQuality]":
 
@@ -117,9 +147,7 @@ if config["bowtie"] == True:
             conda:
                 "../envs/python.yaml"
             shell:
-                "samtools view -b -F 256 "
-                "{input} > {output} "
-                "2> {log} "
+                "samtools view -b -F 256 " "{input:q} > {output:q} " "2> {log:q} "
 
         rule split_paired:
             input:
@@ -127,14 +155,19 @@ if config["bowtie"] == True:
             output:
                 read1="results/{date}/bowtie/data/{names}_L001_R1_001.fastq.gz",
                 sorted="results/{date}/bowtie/{names}_bothReadsUnmapped_sorted.bam",
+            threads: 2
+            params:
+                sort_threads=lambda wildcards, threads: require_tool_threads(
+                    threads, 2, "samtools sort -@ 2"
+                ),
             log:
                 "logs/{date}/bowtie/{names}_split_paired.log",
             conda:
                 "../envs/python.yaml"
             shell:
-                "samtools sort -n -m 5G -@ 2 {input} -o {output.sorted} 2> {log} \n"
-                "samtools fastq -0 {output.read1} {output.sorted} "
-                "2> {log} "
+                "samtools sort -n -m 5G -@ {params.sort_threads} {input:q} -o {output.sorted:q} 2> {log:q} \n"
+                "samtools fastq -0 {output.read1:q} {output.sorted:q} "
+                "2> {log:q} "
 
     rule get_human_reads:
         input:
@@ -146,8 +179,7 @@ if config["bowtie"] == True:
         conda:
             "../envs/python.yaml"
         shell:
-            "samtools view -F 4 -c {input} > {output} "
-            "2> {log} "
+            "samtools view -F 4 -c {input:q} > {output:q} " "2> {log:q} "
 
     rule complete_human_count:
         input:

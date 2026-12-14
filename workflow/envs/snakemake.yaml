@@ -2,5 +2,11 @@ channels:
   - conda-forge
   - bioconda
 dependencies:
-  - snakemake
-  - snakemake-storage-plugin-fs
+  - python=3.12
+  - snakemake=9.27.2
+  # The workflow is parsed again by the native report command. Keep its PEP
+  # and table-reading dependencies separate from the scientific rule envs.
+  - pandas=2.3.3
+  - peppy=0.40.8
+  - eido=0.2.6
+  - pygments=2.21.0

@@ -1,153 +1,83 @@
-from snakemake.utils import validate
-import pandas as pd
-from datetime import datetime
-from os import path, getcwd, listdir
-from os.path import dirname
-import gzip
-import shutil
-import os
-import zipfile
+from pathlib import Path
+import sys
 
+from snakemake.exceptions import WorkflowError
 
-configfile: "config/config.yaml"
+sys.path.insert(
+    0, str(Path(workflow.source_path("../scripts/workflow_inputs.py")).parent)
+)
+from workflow_inputs import WorkflowInputs
+
+try:
+    RUN_INPUTS = WorkflowInputs(config)
+except ValueError as error:
+    raise WorkflowError(str(error)) from error
+
+SAMPLE_SHEET = RUN_INPUTS.sample_sheet
+SAMPLE_INFO = RUN_INPUTS.sample_info
 
 
 def get_date():
-    metadata = pd.read_csv(config["metadata"], header=0, delimiter=",")
-    date = metadata["run_date"].iloc[1]
-    return date
+    return RUN_INPUTS.date
 
 
 def get_samples():
-    incoming_files = get_filenames()
-    names = []
-    try:
-        for file in incoming_files:
-            name = file.split("_")[0]
-            names.append(name)
-    except IndexError:
-        print("There are no samples in this file.")
-    return names
+    return RUN_INPUTS.samples["sample_name"].tolist()
 
 
 def get_filenames():
-    # read files from sample_info
-    try:
-        data = pd.read_csv("config/pep/sample_info.txt")
-        if config["datatype"] == "SampleData[PairedEndSequencesWithQuality]":
-            path_list1 = data["path1"].tolist()
-            path_list2 = data["path2"].tolist()
-            allpaths = path_list1 + path_list2
-        elif config["datatype"] == "SampleData[SequencesWithQuality]":
-            path_list1 = data["path1"].tolist()
-            allpaths = path_list1
-        incoming_files = []
-        for file in allpaths:
-            filename = file.split("/")[-1]
-            if ".fastq.gz" in file:
-                incoming_files.append(filename)
-    except AttributeError:
-        print(
-            "Error: It seems there are missing values in sample_info.txt. Please check!"
-        )
-    return incoming_files
+    return list(RUN_INPUTS.read_by_name)
+
+
+def get_input_reads():
+    return RUN_INPUTS.input_reads()
+
+
+def get_input_read(filename):
+    return RUN_INPUTS.input_read(filename)
 
 
 def get_data_dir():
-    data = pd.read_csv("config/pep/sample_info.txt")
-    path_list = data["path1"].tolist()
-    try:
-        path = path_list[0]
-        direc = os.path.dirname(path)
-        return direc
-    except IndexError:
-        print("Error: There is no data directory yet known to the workflow.")
+    return RUN_INPUTS.data_directory()
 
 
 def get_file_dir(name):
-    dir = get_data_dir + name
-    return dir
+    return get_input_read(name)
 
 
-def get_abundance(path):
-    with open(path, "r") as f:
-        abundance = f.read()
-        return abundance
+def get_abundance(filename):
+    return Path(filename).read_text()
 
 
 def get_for_testing():
-    return bool(config["testing"])
+    return config["testing"]
 
 
 def get_if_testing(string):
     return string if get_for_testing() else ""
 
 
-rule validate_metadata:
-    input:
-        sample_tsv="config/pep/sample.tsv",
-        sample_info="config/pep/sample_info.txt",
-    output:
-        touch("results/validate_metadata.ok"),
-    priority: 1000
-    log:
-        "logs/validate_metadata.log",
-    conda:
-        "../envs/python.yaml"
-    script:
-        "../scripts/validate_metadata.py"
+def require_tool_threads(allocated, requested, label):
+    """Keep the recorded tool setting and reject a smaller scheduler allocation."""
+    if allocated < requested:
+        raise WorkflowError(
+            f"{label} requests {requested} CPUs, but this job has {allocated}. "
+            "Increase --cores (or the job's site allocation), or explicitly lower "
+            "the corresponding analysis setting and record that change."
+        )
+    return requested
 
 
 def get_reads_for_kraken():
-    incoming_files = get_filenames()
-    names = []
-    for file in incoming_files:
-        name = file.split("_")[0]
-        number = file.split("_")[1]
-        kraken_name = "{name}_{number}".format(name=name, number=number)
-        names.append(kraken_name)
-        names = list(dict.fromkeys(names))
-    return names
+    return list(dict.fromkeys(name.rsplit("_L001_", 1)[0] for name in get_filenames()))
 
 
 def get_metadata_columns():
-    metadata = pd.read_csv(config["metadata"], header=0, delimiter=",")
-    header = metadata.columns[metadata.isin(["numeric"]).any()].values.tolist()
-    remove_list = config["remove-columns"]
-    if len(remove_list) != 0:
-        for item in remove_list:
-            if item in header:
-                try:
-                    header.remove(item)
-                except:
-                    continue
-    header = [item.lower() for item in header]
-    return header
+    return RUN_INPUTS.metadata_columns("numeric")
 
 
 def get_metadata_categorical_columns():
-    metadata = pd.read_csv(config["metadata"], header=0, delimiter=",")
-    header = metadata.columns[metadata.isin(["categorical"]).any()].values.tolist()
-    namelist = metadata.columns[metadata.isin(["categorical"]).any()].values.tolist()
-    data_only = metadata.drop(labels=0, axis=0)
-    y = 0
-    while y < len(header):
-        name = header[y]
-        if (data_only[name] == data_only[name][1]).all():
-            namelist.remove(name)
-        if "barcode" in name:
-            namelist.remove(name)
-        y = y + 1
-    remove_list = config["remove-columns"]
-    if len(remove_list) != 0:
-        for item in remove_list:
-            if item in header:
-                try:
-                    namelist.remove(item)
-                except:
-                    continue
-    namelist = [item.lower() for item in namelist]
-    return namelist
+    return RUN_INPUTS.metadata_columns("categorical")
 
 
 def get_ancom_columns():
@@ -155,21 +85,12 @@ def get_ancom_columns():
 
 
 def get_metric(diversity):
-    if diversity == "alpha":
-        return config["diversity"]["alpha"]["diversity-metric"]
-    if diversity == "beta":
-        return config["diversity"]["beta"]["diversity-metric"]
+    return config["diversity"][diversity]["diversity-metric"]
 
 
 def get_phylogenetic_metric(diversity):
-    if diversity == "beta":
-        return config["diversity"]["beta"]["phylogeny-metric"]
-    if diversity == "alpha":
-        return config["diversity"]["alpha"]["phylogeny-metric"]
+    return config["diversity"][diversity]["phylogeny-metric"]
 
 
 def get_complete_beta_metric():
-    complete = []
-    complete.extend(config["diversity"]["beta"]["phylogeny-metric"])
-    complete.extend(config["diversity"]["beta"]["diversity-metric"])
-    return complete
+    return get_phylogenetic_metric("beta") + get_metric("beta")

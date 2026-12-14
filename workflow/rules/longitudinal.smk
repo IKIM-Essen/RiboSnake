@@ -1,5 +1,6 @@
 rule longitudinal_first_difference:
     input:
+        metadata=SAMPLE_SHEET,
         table="results/{date}/out/taxa_collapsed_relative.qza",
         alpha=expand(
             "results/{{date}}/out/alpha-diversity-{metric}-normal.qza",
@@ -12,7 +13,6 @@ rule longitudinal_first_difference:
     output:
         "results/{date}/out/first-difference.qza",
     params:
-        metadata="config/pep/sample.tsv",
         state_column=config["longitudinal-params"]["state_column"],
         individual_id_column=config["longitudinal-params"]["individual_id_column"],
         metric=config["longitudinal-params"]["metric"],
@@ -23,7 +23,7 @@ rule longitudinal_first_difference:
     shell:
         "qiime longitudinal first-differences "
         "--i-table {input.table} "
-        "--m-metadata-file {params.metadata} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-file {input.alpha} "
         "--m-metadata-file {input.alpha_phylo} "
         "--p-state-column {params.state_column} "
@@ -36,6 +36,7 @@ rule longitudinal_first_difference:
 
 rule longitudinal_first_distance:
     input:
+        metadata=SAMPLE_SHEET,
         distance=expand(
             "results/{{date}}/out/beta-diversity-{metric}-normal.qza",
             metric=get_metric("beta"),
@@ -51,7 +52,6 @@ rule longitudinal_first_distance:
     output:
         "results/{date}/out/first-distances.qza",
     params:
-        metadata="config/pep/sample.tsv",
         state_column=config["longitudinal-params"]["state_column"],
         individual_id_column=config["longitudinal-params"]["individual_id_column"],
     log:
@@ -61,7 +61,7 @@ rule longitudinal_first_distance:
     shell:
         "qiime longitudinal first-distances "
         "--i-distance-matrix {input.distance} "
-        "--m-metadata-file {params.metadata} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-file {input.alpha} "
         "--m-metadata-file {input.alpha_phylo} "
         "--p-state-column {params.state_column} "
@@ -95,6 +95,7 @@ rule visualise_pairwise:
 
 rule volatility:
     input:
+        metadata=SAMPLE_SHEET,
         table="results/{date}/out/taxa_collapsed_relative.qza",
         alpha=expand(
             "results/{{date}}/out/alpha-diversity-{metric}-normal.qza",
@@ -107,7 +108,6 @@ rule volatility:
     output:
         "results/{date}/visual/volatility.qzv",
     params:
-        metadata="config/pep/sample.tsv",
         state_column=config["longitudinal-params"]["state_column"],
         individual_id_column=config["longitudinal-params"]["individual_id_column"],
     log:
@@ -117,7 +117,7 @@ rule volatility:
     shell:
         "qiime longitudinal volatility "
         "--i-table {input.table} "
-        "--m-metadata-file {params.metadata} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-file {input.alpha} "
         "--m-metadata-file {input.alpha_phylo} "
         "--p-state-column {params.state_column} "
@@ -128,6 +128,7 @@ rule volatility:
 
 rule feature_volatility:
     input:
+        metadata=SAMPLE_SHEET,
         table="results/{date}/out/taxa_collapsed.qza",
         alpha=expand(
             "results/{{date}}/out/alpha-diversity-{metric}-normal.qza",
@@ -143,11 +144,13 @@ rule feature_volatility:
         volatility_plot="results/{date}/visual/feature.qzv",
         accuracy_results="results/{date}/visual/accuracy.qzv",
         sample_estimator="results/{date}/visual/estimator.qza",
+    threads: 5
     params:
-        metadata="config/pep/sample.tsv",
         state_column=config["longitudinal-params"]["state_column"],
         individual_id_column=config["longitudinal-params"]["individual_id_column"],
-        p_n_jobs=config["threads"],
+        p_n_jobs=lambda wildcards, threads: require_tool_threads(
+            threads, 5, "feature_volatility fixed job count"
+        ),
     log:
         "logs/{date}/visualisation/feature_volatility.log",
     conda:
@@ -155,12 +158,12 @@ rule feature_volatility:
     shell:
         "qiime longitudinal feature-volatility "
         "--i-table {input.table} "
-        "--m-metadata-file {params.metadata} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-file {input.alpha} "
         "--m-metadata-file {input.alpha_phylo} "
         "--p-state-column {params.state_column} "
         "--p-individual-id-column {params.individual_id_column} "
-        "--p-n-jobs 5 "
+        "--p-n-jobs {params.p_n_jobs} "
         "--o-filtered-table {output.table} "
         "--o-feature-importance {output.feature_importance} "
         "--o-volatility-plot {output.volatility_plot} "
@@ -171,6 +174,7 @@ rule feature_volatility:
 
 rule linear_mixed_effects:
     input:
+        metadata=SAMPLE_SHEET,
         table="results/{date}/out/taxa_collapsed_relative.qza",
         alpha=expand(
             "results/{{date}}/out/alpha-diversity-{metric}-normal.qza",
@@ -183,7 +187,6 @@ rule linear_mixed_effects:
     output:
         "results/{date}/visual/lme.qzv",
     params:
-        metadata="config/pep/sample.tsv",
         state_column=config["longitudinal-params"]["state_column"],
         individual_id_column=config["longitudinal-params"]["individual_id_column"],
         metric=config["longitudinal-params"]["metric"],
@@ -196,7 +199,7 @@ rule linear_mixed_effects:
     shell:
         "qiime longitudinal linear-mixed-effects "
         "--i-table {input.table} "
-        "--m-metadata-file {params.metadata} "
+        "--m-metadata-file {input.metadata:q} "
         "--m-metadata-file {input.alpha} "
         "--m-metadata-file {input.alpha_phylo} "
         "--p-state-column {params.state_column} "

@@ -3,8 +3,12 @@ if config["datatype"] == "SampleData[PairedEndSequencesWithQuality]":
     rule kraken_analysis:
         input:
             db="resources/filtering-database/",
-            read1="data/{date}/{sample}_L001_R1_001.fastq.gz",
-            read2="data/{date}/{sample}_L001_R2_001.fastq.gz",
+            read1=lambda wildcards: get_input_read(
+                f"{wildcards.sample}_L001_R1_001.fastq.gz"
+            ),
+            read2=lambda wildcards: get_input_read(
+                f"{wildcards.sample}_L001_R2_001.fastq.gz"
+            ),
         output:
             report="results/{date}/out/kraken/{sample}.kreport2",
         resources:
@@ -17,7 +21,7 @@ if config["datatype"] == "SampleData[PairedEndSequencesWithQuality]":
         conda:
             "../envs/python.yaml"
         shell:
-            "(kraken2 --db {input.db} --memory-mapping --threads {params.threads} --paired --use-names --report {output.report} {input.read1} {input.read2}) 2> {log}"
+            "(kraken2 --db {input.db:q} --memory-mapping --threads {params.threads} --paired --use-names --report {output.report:q} {input.read1:q} {input.read2:q}) 2> {log:q}"
 
 
 if config["datatype"] == "SampleData[SequencesWithQuality]":
@@ -25,7 +29,9 @@ if config["datatype"] == "SampleData[SequencesWithQuality]":
     rule kraken_analysis:
         input:
             db="resources/filtering-database/",
-            read="data/{date}/{sample}_L001_R1_001.fastq.gz",
+            read=lambda wildcards: get_input_read(
+                f"{wildcards.sample}_L001_R1_001.fastq.gz"
+            ),
         output:
             report="results/{date}/out/kraken/{sample}.kreport2",
         resources:
@@ -38,12 +44,12 @@ if config["datatype"] == "SampleData[SequencesWithQuality]":
         conda:
             "../envs/python.yaml"
         shell:
-            "(kraken2 --db {input.db} --memory-mapping --threads {params.threads} --use-names --report {output.report} {input.read}) 2> {log}"
+            "(kraken2 --db {input.db:q} --memory-mapping --threads {params.threads} --use-names --report {output.report:q} {input.read:q}) 2> {log:q}"
 
 
 rule fastqc:
     input:
-        "data/{date}/{names}",
+        lambda wildcards: get_input_read(wildcards.names),
     output:
         html="results/{date}/out/fastqc/{names}.html",
         zip="results/{date}/out/fastqc/{names}_fastqc.zip",

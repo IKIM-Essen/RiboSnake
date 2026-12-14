@@ -1,141 +1,132 @@
+"""Stage this run's reads once and write complete, repeatable sample tables."""
+
+from pathlib import Path
+import hashlib
 import os
+import shutil
+import tempfile
+
 import pandas as pd
-from os.path import isfile, join
-from os import path, getcwd, listdir
-from os import mkdir
-from shutil import move, copy2
-from datetime import date, datetime
-import sys
+
+from workflow_inputs import CASAVA_READ, export_sample_metadata, validate_read_pair
 
 
-sys.stderr = open(snakemake.log[0], "w")
+def same_file_content(source, destination):
+    if source.stat().st_size != destination.stat().st_size:
+        return False
 
-# Creating a metadata sample-sheet, that holds additional information concerning the samples.
-# Metadata information is needed to be able to create plots and for metadata-specific analysis.
+    def digest(filename):
+        value = hashlib.sha256()
+        with filename.open("rb") as handle:
+            for block in iter(lambda: handle.read(1024 * 1024), b""):
+                value.update(block)
+        return value.digest()
 
-config = snakemake.config
+    return digest(source) == digest(destination)
 
-DATA_PATH = str(config["data"])
-IN_PATH = str(config["input"])
-incoming_files = []
-# Running through all files in the IN_PATH and checking them
-# Adding the files to a list, when they meet the requirements
-for f in listdir(IN_PATH):
-    if (
-        path.isfile(path.join(IN_PATH, f))
-        and "ndetermined" not in f
-        and ".fastq.gz" in f
-        and os.stat(IN_PATH + f).st_size > 100
-    ):
-        incoming_files.append(f)
-    else:
-        print(f, "not used")
-metadata = pd.read_csv(str(snakemake.input), header=0, delimiter=",")
-date = metadata["run_date"].iloc[1]
-# Adding a directory for the specific date as subdirectory to the DATA_PATH
-if not os.path.isdir(DATA_PATH):
-    mkdir(DATA_PATH)
-DATA_PATH += date
-if not os.path.isdir(DATA_PATH):
-    mkdir(DATA_PATH)
-# Checking if some files are already present in the DATA_PATH, those are not copied
-data_files = [f for f in listdir(DATA_PATH) if path.isfile(path.join(DATA_PATH, f))]
-files_not_to_copy = [f for f in data_files if f in incoming_files]
-files_to_copy = [f for f in incoming_files if f not in data_files]
-for file in files_to_copy:
-    if file.endswith(".fastq.gz") and not "ndetermined" in file:
-        copy2(IN_PATH + file, DATA_PATH)
 
-# Reading the sample names and the metadata from the file-names and the metadata.csv file, that needs to be provided
-files = os.listdir(DATA_PATH)
-sample_list = []
-for name in files:
-    sample = name.split("_")[0]
-    sample_list.append(sample)
-sample_list = list(set(sample_list))
-metadata = pd.read_csv(str(snakemake.input), header=0, delimiter=",")
-metadata.columns = metadata.columns.str.lower()
-# Test parameter names for critical characters
-column_headers = metadata.columns.tolist()
-columns_with_characters = [
-    col for col in column_headers if any(char in col for char in ["/", ".", "-"])
-]
-if columns_with_characters:
-    print(
-        "There are unprocessable characters in the metadata headers. Please make sure to eliminate dot, slash or hyphen and try again. \n Please have a look at the following columns"
-    )
-    print(columns_with_characters)
-    raise Exception(
-        "There are unprocessable characters in the metadata headers. Please make sure to eliminate dot, slash or hyphen and try again."
-    )
-# Samples, that are not mentioned in the metadata.csv are excluded from the sample-metadata-sheet
-for name in sample_list:
-    if name not in metadata["sample_name"].tolist():
-        print("No metadata was found for " + name)
-        sample_list.remove(name)
-        # Also remove the fastq file from folder?
+def atomic_table(frame, destination, separator):
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        mode="w", dir=destination.parent, delete=False
+    ) as handle:
+        temporary = Path(handle.name)
+        try:
+            frame.to_csv(handle, sep=separator, index=False)
+            handle.flush()
+            os.fsync(handle.fileno())
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(temporary, destination)
+    finally:
+        temporary.unlink(missing_ok=True)
 
-# Error if names don't fit
-metadata_name_list = metadata["sample_name"].tolist()
-metadata_name_list.remove("#q2:types")
-if len(sample_list) == len(metadata_name_list):
-    if set(sample_list) != set(metadata_name_list):
-        print(
-            "There seems to be a discrepancy between fastq file and metadata. Please check the spelling in the metadata.txt."
-        )
-        raise Exception(
-            "There seems to be a discrepancy between fastq file and metadata. Please check the spelling in the metadata.txt."
-        )
 
-# Replacing empty metadata-columns with 0 and after that removing them from the file
-metadata.fillna(0, inplace=True)
-metadata.rename(columns={"sample_name": "sample-ID"}, inplace=True)
-metadata.to_csv(snakemake.output.metadata, sep="\t", index=False)
-
-# Creating a sample_info df, that holds paths to the fastq files and the date.
-# Common functions can read information from sample_info.txt instead from the data directories
-data = [metadata["sample-ID"], metadata["run_date"]]
-header = ["sample-ID", "run_date"]
-sample_info = pd.concat(data, axis=1, keys=header)
-if "SampleData[PairedEndSequencesWithQuality]" in str(snakemake.params.datatype):
-    sample_info["path1"] = ""
-    sample_info["path2"] = ""
-elif "SampleData[SequencesWithQuality]" in str(snakemake.params.datatype):
-    sample_info["path1"] = ""
-sample_info.set_index("sample-ID", inplace=True)
-sample_info.drop(labels=["#q2:types"], axis=0, inplace=True)
-i = 0
-while i < len(sample_info.index):
-    for file in files_to_copy:
-        if sample_info.index[i] in file and len(sample_info.index[i]) == len(
-            file.split("_")[0]
-        ):
-            if "SampleData[PairedEndSequencesWithQuality]" in str(
-                snakemake.params.datatype
-            ):
-                if "R1" in file:
-                    sample_info.loc[sample_info.index[i], "path1"] = (
-                        DATA_PATH + "/" + file
-                    )
-                elif "R2" in file:
-                    sample_info.loc[sample_info.index[i], "path2"] = (
-                        DATA_PATH + "/" + file
-                    )
-            elif "SampleData[SequencesWithQuality]" in str(snakemake.params.datatype):
-                if "R1" in file:
-                    sample_info.loc[sample_info.index[i], "path1"] = (
-                        DATA_PATH + "/" + file
-                    )
-        else:
+def prepare(snakemake):
+    metadata = pd.read_csv(snakemake.input.metadata, dtype=str, keep_default_na=False)
+    metadata.columns = metadata.columns.str.strip().str.lower()
+    samples = metadata.loc[metadata["sample_name"] != "#q2:types"]
+    names = samples["sample_name"].tolist()
+    date = samples["run_date"].iloc[0]
+    source = Path(snakemake.params.source)
+    destination = Path(snakemake.params.staging) / date
+    paired = snakemake.params.datatype == "SampleData[PairedEndSequencesWithQuality]"
+    directions = ("1", "2") if paired else ("1",)
+    candidates = {}
+    for value in snakemake.input.reads:
+        filename = Path(value)
+        match = CASAVA_READ.fullmatch(filename.name)
+        if not match or match[1] not in names or match[3] not in directions:
             continue
-    i = i + 1
-if not os.path.exists(str(snakemake.output.sample_info)):
-    sample_info.to_csv(snakemake.output.sample_info, sep=",", mode="w")
+        key = (match[1], match[3])
+        if key in candidates:
+            raise ValueError(f"More than one read file for sample/direction {key}.")
+        if filename.stat().st_size == 0:
+            raise ValueError(f"Empty FASTQ file: {filename}.")
+        candidates[key] = filename
+    missing = [
+        f"{name} R{direction}"
+        for name in names
+        for direction in directions
+        if (name, direction) not in candidates
+    ]
+    if missing:
+        raise ValueError(f"Missing FASTQs in {source}: {', '.join(missing)}.")
+    if paired:
+        for name in names:
+            validate_read_pair(candidates[(name, "1")], candidates[(name, "2")])
+    destination.mkdir(parents=True, exist_ok=True)
+    expected_names = {filename.name for filename in candidates.values()}
+    extras = {
+        filename.name for filename in destination.glob("*.fastq.gz")
+    } - expected_names
+    if extras:
+        raise ValueError(
+            "Staging contains reads from another sample set. Choose a new data directory; existing reads were retained."
+        )
+    to_copy = []
+    for filename in candidates.values():
+        staged = destination / filename.name
+        if filename.resolve() == staged.resolve():
+            continue
+        if staged.exists():
+            if not same_file_content(filename, staged):
+                raise ValueError(
+                    f"Staged FASTQ differs from its source: {staged}. Choose a new data directory."
+                )
+            continue
+        to_copy.append((filename, staged))
+    for filename, staged in to_copy:
+        descriptor, temporary_name = tempfile.mkstemp(
+            dir=destination, prefix=".staging-"
+        )
+        os.close(descriptor)
+        temporary = Path(temporary_name)
+        try:
+            shutil.copy2(filename, temporary)
+            os.replace(temporary, staged)
+        finally:
+            temporary.unlink(missing_ok=True)
+    records = []
+    for name in names:
+        record = {"sample-ID": name, "run_date": date}
+        for direction in directions:
+            record[f"path{direction}"] = str(
+                destination / candidates[(name, direction)].name
+            )
+        records.append(record)
+    exported = export_sample_metadata(snakemake.input.metadata)
+    atomic_table(exported, snakemake.output.metadata, "\t")
+    atomic_table(pd.DataFrame(records), snakemake.output.sample_info, ",")
+    with open(snakemake.log[0], "w") as log:
+        print(
+            f"Prepared {len(names)} samples in {destination}; existing matching reads were reused.",
+            file=log,
+        )
 
-missing = sample_info.isnull()
 
-if missing.any().any():
-    rows = sample_info[missing.any(axis=1)]
-    raise ValueError(
-        f"sample_info.txt file contains missing values in the following rows:\n{rows}"
-    )
+if __name__ == "__main__":
+    prepare(snakemake)
