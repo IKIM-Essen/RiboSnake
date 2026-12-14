@@ -21,9 +21,9 @@ test interpreter must contain the pinned helper packages. A missing runner
 fails the suite rather than silently skipping its tests. The suite does not
 apply a site profile, deploy Conda environments, or submit scheduler jobs.
 
-The five direct dependency versions in `requirements.txt` match the tested
-controller and report helpers. This is not a complete transitive lock or a
-lock of the scientific Conda environments.
+The direct dependency versions in `requirements.txt` match the tested
+controller, report helpers and optional notebook graphics runtime. This is not
+a complete transitive lock or a lock of the scientific Conda environments.
 
 ## What is exercised
 
@@ -39,6 +39,9 @@ lock of the scientific Conda environments.
 | Reuse and recovery | Actual runner makes no new tool calls for unchanged outputs; changed inputs and parameters invalidate work; a failed partial output is removed and a new process resumes the completed upstream work. |
 | CPU allocation | Insufficient cores, maximum threads, and per-rule overrides fail before tools. A larger allocation preserves the recorded tool-visible parameter. |
 | Reports and archives | Actual report renderer, effective configuration exporter, report/result/log archive layout and bytes, special-character paths, reuse, and refusal to execute missing analysis results. |
+| Notebook data | Exact count/fraction identities, conserved Other denominators, literal identifiers, zero-depth and absent samples, invalid values, overflow and bounded input sizes. |
+| Notebook graphics | Actual Plotly figures, PNG/SVG/HTML exports, source/input hashes, display limits and complete portable bundles from labelled synthetic tables. |
+| Notebook execution | A real kernel runs the production review; saved Plotly MIME and embedded PNG outputs, unchanged-run reuse, display-only invalidation and relocated-bundle execution are checked. |
 
 Fixtures create genuine small synthetic FASTQs. `mock_qiime.py` implements no
 biological algorithm and refuses every command outside its small allowed set.
@@ -51,6 +54,30 @@ paths also include spaces. The argument checks therefore exercise shell quoting
 and actual data bindings, not only command text matching. Each native process
 captures its output; a failure includes the command and relevant output in the
 test report.
+
+## Notebook execution and restricted local checks
+
+Kernel tests run by default. Notebook-only workflow fixtures provide real,
+hand-authored TSVs and remove the scientific mock executable: accidental
+scientific work must fail. The numerical oracles are independent of QIIME and
+are explicitly labelled as synthetic verification data.
+
+If the execution environment explicitly denies Jupyter/ZeroMQ startup, use
+`RIBOSNAKE_SKIP_KERNEL_TESTS=1` for the permitted local remainder. The resulting
+skips are visible and do not establish notebook execution. CI sets this value
+to `0`, and setting it to `1` under CI is an error. No alternate kernel transport
+or local policy workaround is part of these tests.
+
+The renderer-only example command is:
+
+```bash
+python .tests/notebook_fixture.py /path/to/synthetic-review
+```
+
+It never creates `review.executed.ipynb`. Only the successful real-kernel test can
+produce the completed example exported as a CI artifact. The standalone HTML
+and embedded PNG improve portability; actual interactive rendering in the
+site's JupyterLab frontend still needs client acceptance.
 
 ## CI and lint
 

@@ -94,3 +94,10 @@ def get_phylogenetic_metric(diversity):
 
 def get_complete_beta_metric():
     return get_phylogenetic_metric("beta") + get_metric("beta")
+
+
+def get_notebook_report_inputs(wildcards):
+    """Include the optional review in normal reports only when requested."""
+    if config.get("notebook-report", False):
+        return [f"results/{wildcards.date}/visual/report/notebook-review"]
+    return []

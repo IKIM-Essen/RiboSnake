@@ -111,6 +111,19 @@ The main deliverables are `results/<run_date>/<run_date>.tar.gz` and `logs/<run_
 
 The native Snakemake report uses a snapshot of the effective configuration, including CLI overrides. Its displayed parameter table and downloadable `config.effective.yaml` are produced from that same snapshot and included in the archive. The parameter page is standalone HTML and does not fetch external scripts or styles. Archives read their declared result files directly, avoiding a second uncompressed staging copy. Full logs remain in the working directory after archiving. Treat QIIME visualizations and sample metadata according to the project's data classification when sharing a report.
 
+### Optional notebook graphics
+
+Set `notebook-report: true` to include an interactive sequence-count review in the normal report and archive. It shows counts per sample, taxonomic composition and representation across samples using existing exported tables. The bundle includes standalone HTML, a successfully executed Jupyter notebook, SVG/PNG figures, full summary tables and input hashes. Sequence counts are not absolute bacterial abundance; the review labels its exact workflow stage and preserves the original sample denominators.
+
+You can also request only the review, even with automatic inclusion disabled:
+
+```bash
+snakemake --profile profiles/local --cores 16 \
+  --configfile config/my-run.yaml -- notebook_review
+```
+
+With existing exported inputs, this schedules only the review. Open `results/<run_date>/visual/report/notebook-review/review.html` first; keep the whole directory when exploring a notebook copy in JupyterLab. See [notebook graphics](docs/notebook-review.md) for display settings, bounded sample views, provenance, execution and validation scope.
+
 ## I/O and reproducibility
 
 Prefer preparing selected data once on appropriate local storage and reusing completed outputs. Keep reusable, versioned reference databases and approved environments in the site's established cache. Never use `--shared-fs-usage none` as an isolated speed switch: filesystem staging needs a matching storage plugin and an execution profile that describes which data and software are shared.
@@ -128,7 +141,7 @@ python -m pip install -r .tests/requirements.txt
 python -m unittest discover -s .tests -p 'test_*.py' -v
 ```
 
-They execute native Snakemake with synthetic input fixtures, inspect the supported DAGs, run metadata preparation and validation, capture selected QIIME command arguments, check input-change/resume behavior, and exercise report generation. The mock executable deliberately does not produce real QIIME artifacts. CI does not download multi-gigabyte references for these tests.
+They execute native Snakemake with synthetic input fixtures, inspect the supported DAGs, run metadata preparation and validation, capture selected QIIME command arguments, check input-change/resume behavior, and exercise report generation. Notebook tests additionally use hand-authored exported tables and a real Jupyter kernel by default. The mock executable deliberately does not produce real QIIME artifacts; notebook-only tests do not supply a scientific mock command. CI does not download multi-gigabyte references for these tests.
 
 Full scientific acceptance is a separate real-tool comparison using the same recorded inputs, environment builds and references on the old and new revisions. Do not award an RCC qualification star from this runner test suite alone.
 
