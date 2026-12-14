@@ -54,6 +54,9 @@ if config["Modus"] == "DADA2":
     include: "rules/visualisation.smk"
 
 
+include: "rules/notebook.smk"
+
+
 if config["longitudinal"]:
 
     include: "rules/longitudinal.smk"

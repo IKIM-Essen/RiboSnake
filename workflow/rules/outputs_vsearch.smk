@@ -323,6 +323,7 @@ if config["longitudinal"] == False:
 
     rule snakemake_report:
         input:
+            get_notebook_report_inputs,
             "results/{date}/out/config_parameters.html",
             "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/report/taxa_collapsed_absolute.tsv",
@@ -417,6 +418,7 @@ if config["longitudinal"]:
 
     rule snakemake_report:
         input:
+            get_notebook_report_inputs,
             "results/{date}/out/config_parameters.html",
             "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/report/taxa_collapsed_absolute.tsv",
@@ -564,6 +566,7 @@ rule export_parameters:
 
 rule zip_report:
     input:
+        get_notebook_report_inputs,
         "results/{date}/visual/table-cluster-lengthfilter.qzv",
         "results/{date}/visual/rooted-tree.qza",
         "results/{date}/out/taxonomy.qza",

@@ -47,3 +47,9 @@ The phylogeny pipeline previously requested `auto` and could use the whole host.
 Presets contain scientific choices, not general guarantees for a sample type. Check read lengths, primers, metadata columns and filtering thresholds against the actual experiment. The default relative-abundance threshold is `0.000001`, inherited from current main; older RiboSnake releases used different defaults. Record the exact source revision and effective configuration when comparing results.
 
 Database URLs and some legacy tool requirements are not content locks. Preserve the resolved environment and database hashes for an accepted run. See [migration and validation](../docs/snakemake-9-migration.md) before treating a new runner as a production-qualified analysis.
+
+## Optional notebook graphics
+
+`notebook-report: true` adds the complete notebook review to native reports and result archives. It defaults to `false`; the explicit `notebook_review` target remains available in either case. `notebook-top-taxa` defaults to 12 and accepts integers from 1 through 30. `notebook-context` is an optional visible study or demonstration label, limited to 160 characters.
+
+These are display settings. Other taxa retain their full contribution in an explicit Other group; source tables and scientific parameters are unchanged. The review reads existing level-6 tables from before the separate mitochondria/chloroplast exclusion and labels sequence counts accordingly. See [notebook graphics](../docs/notebook-review.md) for output files, denominators and validation scope.

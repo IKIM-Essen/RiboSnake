@@ -32,6 +32,21 @@ required:
 - dada2-single
 - longitudinal-params
 properties:
+  notebook-report:
+    type: boolean
+    default: false
+    description: Include the optional executed graphics review in the normal report and archive.
+  notebook-top-taxa:
+    type: integer
+    minimum: 1
+    maximum: 30
+    default: 12
+    description: Number of taxa displayed separately; remaining taxa are retained as Other.
+  notebook-context:
+    type: string
+    maxLength: 160
+    default: ''
+    description: Optional visible cohort or demonstration label; does not change scientific analysis.
   pepfile:
     type: string
     minLength: 1

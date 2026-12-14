@@ -4,3 +4,11 @@ pandas==2.3.3
 peppy==0.40.8
 eido==0.2.6
 pygments==2.21.0
+# Optional notebook-report verification executes the real local kernel.
+nbconvert==7.18.0
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.4.0
+plotly==7.2.0
+matplotlib==3.11.2
+PyYAML==6.0.3
