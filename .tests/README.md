@@ -79,6 +79,27 @@ produce the completed example exported as a CI artifact. The standalone HTML
 and embedded PNG improve portability; actual interactive rendering in the
 site's JupyterLab frontend still needs client acceptance.
 
+## Optional species evidence
+
+`test_species_workflow.py` exercises the optional species layer with native
+Snakemake. It checks disabled defaults, the enabled paired-DADA2 graphs with
+and without longitudinal analysis or Bowtie, reference and sample-roster
+dependencies, and early rejection of incompatible modes or sequence trimming.
+It also runs native lint with the optional rules enabled.
+
+The primer command test uses the explicitly labelled QIIME argv recorder. It
+checks both anchored primers, pair rejection, indel exclusion, and the DADA2
+input handoff without claiming actual primer removal or denoising. Other
+species workflow tests remove that recorder and supply hand-authored FASTA/TSV
+exports. They execute the real resolver, distinguish missing exported samples
+from actual zero columns, check reference-hash rejection and recovery, and
+preserve the complete evidence in native HTML/ZIP and tar archives.
+
+The resolver's independent decision tests and the small reference-bundle tests
+remain separate from assay validation. The bundled reference panel has bounded
+coverage and no assay validation; passing software tests does not promote its
+candidates to validated species assignments.
+
 ## CI and lint
 
 The GitHub Actions job installs the pinned Python runner, checks Python syntax,

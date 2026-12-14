@@ -16,6 +16,37 @@ except ValueError as error:
 SAMPLE_SHEET = RUN_INPUTS.sample_sheet
 SAMPLE_INFO = RUN_INPUTS.sample_info
 
+SPECIES_EVIDENCE = config.get("species-evidence", {"enabled": False})
+SPECIES_EVIDENCE_ENABLED = SPECIES_EVIDENCE.get("enabled", False)
+SPECIES_FORWARD_PRIMER = "CCTACGGGNGGCWGCAG"
+SPECIES_REVERSE_PRIMER = "GACTACHVGGGTATCTAATCC"
+
+if SPECIES_EVIDENCE_ENABLED:
+    if config["Modus"] != "DADA2":
+        raise WorkflowError(
+            "Species evidence requires Modus: DADA2. Clustered OTU counts cannot "
+            "be assigned the species identity of their representative sequence."
+        )
+    if config["datatype"] != "SampleData[PairedEndSequencesWithQuality]":
+        raise WorkflowError(
+            "Species evidence currently requires paired-end DADA2 reads for the "
+            "complete merged 341F/805R amplicon."
+        )
+    if (
+        config["primertrimming"]["forward"] != SPECIES_FORWARD_PRIMER
+        or config["primertrimming"]["reverse"] != SPECIES_REVERSE_PRIMER
+    ):
+        raise WorkflowError(
+            "Species evidence requires the declared 341F/805R primers: "
+            f"{SPECIES_FORWARD_PRIMER} and {SPECIES_REVERSE_PRIMER}."
+        )
+    if any(config["dada2-paired"][key] != 0 for key in ("trim-left-f", "trim-left-r")):
+        raise WorkflowError(
+            "Species evidence removes both anchored primers before DADA2. Set "
+            "dada2-paired.trim-left-f and trim-left-r to 0 so the merged "
+            "primer-excluded sequence can match the declared reference region."
+        )
+
 
 def get_date():
     return RUN_INPUTS.date
@@ -101,3 +132,25 @@ def get_notebook_report_inputs(wildcards):
     if config.get("notebook-report", False):
         return [f"results/{wildcards.date}/visual/report/notebook-review"]
     return []
+
+
+def get_dada2_input(wildcards):
+    if SPECIES_EVIDENCE_ENABLED:
+        return f"results/{wildcards.date}/out/species-primer-trimmed.qza"
+    return f"results/{wildcards.date}/out/demux-paired-end.qza"
+
+
+def get_species_report_inputs(wildcards):
+    if SPECIES_EVIDENCE_ENABLED:
+        return [f"results/{wildcards.date}/visual/report/species-evidence"]
+    return []
+
+
+def get_species_evidence_target(wildcards):
+    if not SPECIES_EVIDENCE_ENABLED:
+        raise WorkflowError(
+            "The species_evidence target requires species-evidence.enabled: true. "
+            "Review config/species-evidence-v3v4.yaml and the species evidence "
+            "documentation before enabling its primer-removal path."
+        )
+    return [f"results/{get_date()}/visual/report/species-evidence"]

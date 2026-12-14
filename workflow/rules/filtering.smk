@@ -125,7 +125,7 @@ if (
 
     rule dada2:
         input:
-            "results/{date}/out/demux-paired-end.qza",
+            get_dada2_input,
         output:
             table="results/{date}/out/table-cluster-lengthfilter.qza",
             seq="results/{date}/out/seq-cluster-lengthfilter.qza",
@@ -182,7 +182,7 @@ if (
 
     rule dada2:
         input:
-            "results/{date}/out/demux-paired-end.qza",
+            get_dada2_input,
         output:
             table="results/{date}/out/table-cluster-lengthfilter.qza",
             seq="results/{date}/out/seq-cluster-lengthfilter.qza",

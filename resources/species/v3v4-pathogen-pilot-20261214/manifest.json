@@ -1,0 +1,68 @@
+{
+  "assay": {
+    "forward_primer": "CCTACGGGNGGCWGCAG",
+    "id": "16S-V3V4-341F-805R",
+    "max_length": 470,
+    "min_length": 400,
+    "orientation": "forward",
+    "reverse_primer": "GACTACHVGGGTATCTAATCC",
+    "sequence_region": "primer-excluded-merged"
+  },
+  "coverage": {
+    "description": "Finite public-reference snapshot: 952 full primer-excluded V3V4 records from 1050 collected markers. All eligible competitors and original species labels retained; no completeness or clinical-validation claim.",
+    "evidence_uri": "coverage.json",
+    "status": "bounded_panel"
+  },
+  "provenance": {
+    "builder": {
+      "path": "workflow/scripts/build_species_pilot.py",
+      "sha256": "4dbb1994701b4d6e7b26418302dcc926d9d4b1977ec5e37161b7252d1d818cb6"
+    },
+    "source_archive": {
+      "source/collection_manifest.json": {
+        "bytes": 754169,
+        "sha256": "19de36aa96f723af5456445794e0b91ee075a7b2024e994e4207e74198a9e6fa"
+      },
+      "source/input_provenance.json": {
+        "bytes": 2405,
+        "sha256": "43a2b0dc148243bff84e1e73fb24f252b7fab039ec06bc88eb3965d2c6b09eb0"
+      },
+      "source/records.jsonl": {
+        "bytes": 1566367,
+        "sha256": "c4ccd1ddf17ee8e33b4f2eafa13a1d49f04c54a1ebe22979779b3901414eb070"
+      },
+      "source/reference_sequences.fasta": {
+        "bytes": 1596643,
+        "sha256": "3b4c6c446be333a0748d1f0e8da89ced48d95b6674389985a21f8217341f477e"
+      }
+    },
+    "source_kind": "public NCBI short 16S marker references",
+    "supporting_files": {
+      "README.md": {
+        "bytes": 9050,
+        "sha256": "b3cedadfd437922a90c4b89511bb0dea58199f5397b3634308e49e8bb548f961"
+      },
+      "coverage.json": {
+        "bytes": 71460,
+        "sha256": "40c42787b36ed3b8a1fe270fded838a6c24939e564ab772e1abdf39ea3984979"
+      },
+      "exclusions.tsv": {
+        "bytes": 25735,
+        "sha256": "5a37dd72b39eb91553d4d4b8edc942b8275ae158976cdbd1d8192e6b28ac0d9d"
+      },
+      "provenance.tsv": {
+        "bytes": 456087,
+        "sha256": "64ecb05d3abc4cff67e4e993759a0e4527d6db4149c499f99ab1995b8f1d4dc9"
+      }
+    }
+  },
+  "reference_count": 952,
+  "reference_fasta_sha256": "84409fec2ca75bacf05797cc22d7c2a3a245e9ea4acdb9dc239a9e91a741ae0e",
+  "reference_id": "v3v4-pathogen-pilot-20261214",
+  "reference_taxonomy_sha256": "e4ea2ef955bbaf4b147ea88167f9a73e58e573f387aae2afd1f3eaff2e8e0fec",
+  "release": "2026-12-14",
+  "schema_version": 1,
+  "source_record_count": 1050,
+  "taxonomy_policy": "Original organism binomial; no medical synonym collapse; unresolved labels remain competitors with an empty species field. Reviewed records indicate explicit NCBI source curation, not biological truth.",
+  "validations": []
+}

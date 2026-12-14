@@ -24,6 +24,11 @@ output: ../report/
 # Path to the sheet holding metadata information
 metadata: config/pep/metadata.txt
 
+# Optional species evidence changes the paired DADA2 primer-removal path.
+# Review config/species-evidence-v3v4.yaml and docs/species-evidence.md before use.
+species-evidence:
+  enabled: false
+
 # ===============================
 # Metadata information
 # ===============================

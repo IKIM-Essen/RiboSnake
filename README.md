@@ -18,7 +18,7 @@ A Snakemake workflow for 16S rRNA analysis with QIIME 2. RiboSnake assembles its
 | Single reads | `vsearch` or `reduced` | Refused: these legacy graphs and reports require paired joining |
 | Single reads | Any mode with `bowtie: true` | Refused: the legacy SAM filter does not reliably select unmapped reads |
 
-DADA2 currently consumes the imported reads directly. The cutadapt stage belongs to the vsearch/reduced paths. Changing that scientific choice requires a separately reviewed analysis change.
+By default, DADA2 consumes the imported reads directly, and the cutadapt stage belongs to the vsearch/reduced paths. The optional [V3–V4 species-evidence path](docs/species-evidence.md) explicitly adds anchored primer removal before paired DADA2; enabling it is a separate scientific method choice.
 
 ## Start a run
 
@@ -123,6 +123,12 @@ snakemake --profile profiles/local --cores 16 \
 ```
 
 With existing exported inputs, this schedules only the review. Open `results/<run_date>/visual/report/notebook-review/review.html` first; keep the whole directory when exploring a notebook copy in JupyterLab. See [notebook graphics](docs/notebook-review.md) for display settings, bounded sample views, provenance, execution and validation scope.
+
+### Optional pathogen species evidence
+
+For paired 341F/805R reads, the [species-evidence overlay](config/species-evidence-v3v4.yaml) adds an ASV-level report with all exact reference matches, competing species, original counts and separate validation status. The report distinguishes exported zero counts from expected specimens absent from the export. It is included in the normal report and archive when enabled.
+
+The reproducible public-reference pilot retains 952 complete V3–V4 inserts and their original species labels, including known conflicts. It supplies reference-supported candidates and has no pre-approved species calls. Shared sequences remain unresolved; a species reporting profile must be independently assessed for the exact sequence, assay and reference snapshot. See [species evidence](docs/species-evidence.md) for activation, the paired-metagenome validation plan and output interpretation.
 
 ## I/O and reproducibility
 

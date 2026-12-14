@@ -1,0 +1,51 @@
+{
+  "archive_policy": "Original source FASTA and collection manifest retained verbatim; selected metadata and extracted-region hashes retain a compact offline rebuild input. Full processed analysis, full metadata, and raw NCBI XML are identified by their hashes, not duplicated.",
+  "bundle_length_filter": [
+    400,
+    470
+  ],
+  "extraction_rule": "Both orientations; ungapped IUPAC primers; at most 2 mismatches per primer; 350-550 nt primer-inclusive span; unique minimum total mismatch pair; exclude both primer sites; source ambiguous bases never imputed",
+  "original_files": {
+    "data/reference_manifest.json": {
+      "bytes": 754169,
+      "sha256": "19de36aa96f723af5456445794e0b91ee075a7b2024e994e4207e74198a9e6fa"
+    },
+    "data/reference_metadata.json": {
+      "bytes": 4223288,
+      "sha256": "9d33f3343d2f6ab450c1a57c9a30401a37f2612ffbd9790658b5a684df981b57"
+    },
+    "data/reference_sequences.fasta": {
+      "bytes": 1596643,
+      "sha256": "3b4c6c446be333a0748d1f0e8da89ced48d95b6674389985a21f8217341f477e"
+    },
+    "docs/interpretation_review.md": {
+      "bytes": 21708,
+      "sha256": "5d5cb3a9a0709784e9677268d5340670fb39601d1a0ad55062d8f347b1cb0483"
+    },
+    "results/analysis_manifest.json": {
+      "bytes": 3218,
+      "sha256": "d00d3e962fc94ead6b2cf43ddf3f3f7ce5757872af3d9ce01ecfd548d83263ce"
+    },
+    "results/processed_references.json": {
+      "bytes": 7660190,
+      "sha256": "b16630e37342a6d6f3bf324c28b00d42d26ec6260c1a403729cc89928252f7f4"
+    },
+    "results/reference_extraction_qc.csv": {
+      "bytes": 159479,
+      "sha256": "cf82bb3da72a4beafedf85a6fb90022b40d16e917c73beb82874e823981d9fae"
+    },
+    "scripts/analyze_resolution.py": {
+      "bytes": 28262,
+      "sha256": "62d3d49b7e68e8c48de15d420c16d42b6d2b2d7c334608ec13cf352123714147"
+    },
+    "scripts/fetch_references.py": {
+      "bytes": 41306,
+      "sha256": "029ad9ffa6099c8ee0823ec6b615b97292106c3e2b8babc93c35f665a5b4a6e2"
+    }
+  },
+  "row_hash_encoding": "UTF-8 JSON with sorted keys, ensure_ascii=False, compact separators; no trailing newline",
+  "schema_version": 1,
+  "source_dataset": "public-16s-species-resolution-20261214",
+  "source_kind": "Public NCBI short 16S marker records; no project ASVs or patient data",
+  "taxonomy_policy": "Original organism binomial only; no synonym harmonization. Unresolved labels remain competitors with an empty species field."
+}

@@ -1,0 +1,2811 @@
+{
+  "excluded_by_reason": {
+    "ambiguous_insert_bases": 84,
+    "no_eligible_primer_pair": 14
+  },
+  "excluded_records": 98,
+  "included_length_range": [
+    420,
+    460
+  ],
+  "included_record_status_counts": {
+    "conflict": 2,
+    "reviewed": 671,
+    "unreviewed": 279
+  },
+  "included_records": 952,
+  "known_source_label_conflicts": [
+    {
+      "exact_v3v4_other_species_witnesses": [
+        {
+          "reference_id": "NR_026533.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_026533.1",
+          "species": "Pseudomonas citronellolis"
+        },
+        {
+          "reference_id": "NR_041702.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_041702.1",
+          "species": "Pseudomonas knackmussii"
+        },
+        {
+          "reference_id": "NR_042435.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_042435.1",
+          "species": "Pseudomonas nitroreducens"
+        },
+        {
+          "reference_id": "NR_043731.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_043731.1",
+          "species": "Pseudomonas delhiensis"
+        },
+        {
+          "reference_id": "NR_112069.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_112069.1",
+          "species": "Pseudomonas citronellolis"
+        },
+        {
+          "reference_id": "NR_113601.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_113601.1",
+          "species": "Pseudomonas nitroreducens"
+        },
+        {
+          "reference_id": "NR_114194.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_114194.1",
+          "species": "Pseudomonas citronellolis"
+        },
+        {
+          "reference_id": "NR_114975.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_114975.1",
+          "species": "Pseudomonas nitroreducens"
+        },
+        {
+          "reference_id": "NR_119225.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_119225.1",
+          "species": "Pseudomonas multiresinivorans"
+        },
+        {
+          "reference_id": "NR_121733.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_121733.1",
+          "species": "Pseudomonas knackmussii"
+        },
+        {
+          "reference_id": "NR_180597.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_180597.1",
+          "species": "Pseudomonas nicosulfuronedens"
+        }
+      ],
+      "note": "Original P. aeruginosa label flagged in the source-reference review: its V3V4 insert matches the P. nitroreducens-associated sequence group. Retain the submitted label and the full competitor sequence; identity is not adjudicated.",
+      "original_species": "Pseudomonas aeruginosa",
+      "reference_id": "MF144500.1"
+    },
+    {
+      "exact_v3v4_other_species_witnesses": [
+        {
+          "reference_id": "NR_044454.1",
+          "source_url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_044454.1",
+          "species": "Acinetobacter soli"
+        }
+      ],
+      "note": "Original A. baumannii label flagged in the source-reference review: its V3V4 insert matches A. soli NR_044454.1. Retain the submitted label and the full competitor sequence; identity is not adjudicated.",
+      "original_species": "Acinetobacter baumannii",
+      "reference_id": "MN889306.1"
+    }
+  ],
+  "limitations": [
+    "Finite source panel: genus RefSeq markers plus capped target and neighbor supplements; not an exhaustive clinical, environmental, or genus-wide sequence database.",
+    "Original source labels and NCBI review annotations are not independent biological truth or held-out validation.",
+    "All eligible accessions and identical sequences are retained; accession counts do not measure independent strains, genomes, or rRNA operons.",
+    "Excluded ambiguous and unextractable records can conceal additional competitors; all exclusions remain in the archive and provenance table.",
+    "All distances and exact collisions are conditional on this reference snapshot and assay endpoints, not species-call accuracy.",
+    "Known conflict annotations are not an exhaustive label audit and do not resolve organism identity.",
+    "No actual project ASVs, abundance tables, positive controls, negative controls, or independent truth labels were supplied to this bundle build."
+  ],
+  "named_species_in_source": 486,
+  "named_species_included": 466,
+  "original_required_neighbor_queries": [
+    "Acinetobacter nosocomialis",
+    "Acinetobacter pittii",
+    "Acinetobacter calcoaceticus",
+    "Acinetobacter seifertii",
+    "Acinetobacter lactucae",
+    "Klebsiella quasipneumoniae",
+    "Klebsiella variicola",
+    "Klebsiella quasivariicola",
+    "Klebsiella africana",
+    "Enterococcus lactis",
+    "Pseudomonas otitidis",
+    "Pseudomonas paraeruginosa"
+  ],
+  "original_target_labels": [
+    "Acinetobacter baumannii",
+    "Klebsiella pneumoniae",
+    "Pseudomonas aeruginosa",
+    "Enterococcus faecium",
+    "Legionella pneumophila"
+  ],
+  "records_by_original_species": {
+    "Acinetobacter albensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter antiviralis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter apis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter baretiae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter baumannii": {
+      "excluded_records": 5,
+      "included_records": 51,
+      "source_records": 56
+    },
+    "Acinetobacter baylyi": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter beijerinckii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter bereziniae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter bohemicus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter boissieri": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter bouvetii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter brisouii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter calcoaceticus": {
+      "excluded_records": 0,
+      "included_records": 8,
+      "source_records": 8
+    },
+    "Acinetobacter chengduensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter chinensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter courvalinii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter defluvii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter dispersus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter equi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter gandensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter geminorum": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter gerneri": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter guerrae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter guillouiae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter gyllenbergii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter haemolyticus": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Acinetobacter halobius": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter halotolerans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter harbinensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter ihumii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter indicus": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter johnsonii": {
+      "excluded_records": 1,
+      "included_records": 3,
+      "source_records": 4
+    },
+    "Acinetobacter junii": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Acinetobacter kanungonis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter kookii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter kyonggiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter lactucae": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter lanii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter larvae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter lwoffii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter marinus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter modestus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter movanagherensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter nectaris": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter nosocomialis": {
+      "excluded_records": 0,
+      "included_records": 11,
+      "source_records": 11
+    },
+    "Acinetobacter oleivorans": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter oryzae": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter parvus": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Acinetobacter piscicola": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter pittii": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Acinetobacter plantarum": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Acinetobacter populi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter portensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter pragensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter proteolyticus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter pseudolwoffii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter pullicarnis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter puyangensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter qingfengensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter radioresistens": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter refrigeratoris": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter rongchengensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter rudis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter schindleri": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter seifertii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter seohaensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter septicus": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Acinetobacter shaoyimingii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Acinetobacter sichuanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter silvestris": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter soli": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter stercoris": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter tandoii": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Acinetobacter tianfuensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter tjernbergiae": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Acinetobacter towneri": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter uliginosus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter ursingii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter variabilis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter venetianus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter vivianii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter wanghuae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter wuhouensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Acinetobacter zhairuonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus alcedinis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus alishanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus aquimarinus": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Enterococcus asini": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Enterococcus avium": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Enterococcus bulliens": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus caccae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus camelliae": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus canintestini": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus canis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Enterococcus casseliflavus": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Enterococcus cecorum": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Enterococcus columbae": {
+      "excluded_records": 1,
+      "included_records": 3,
+      "source_records": 4
+    },
+    "Enterococcus crotali": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus devriesei": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus diestrammenae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus dispar": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Enterococcus dongliensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus durans": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Enterococcus eurekensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus faecalis": {
+      "excluded_records": 1,
+      "included_records": 4,
+      "source_records": 5
+    },
+    "Enterococcus faecium": {
+      "excluded_records": 1,
+      "included_records": 55,
+      "source_records": 56
+    },
+    "Enterococcus florum": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus gallinarum": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus gilvus": {
+      "excluded_records": 2,
+      "included_records": 1,
+      "source_records": 3
+    },
+    "Enterococcus haemoperoxidus": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus hermanniensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus hirae": {
+      "excluded_records": 0,
+      "included_records": 7,
+      "source_records": 7
+    },
+    "Enterococcus hulanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus infantis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus innesii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus italicus": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Enterococcus lactis": {
+      "excluded_records": 1,
+      "included_records": 10,
+      "source_records": 11
+    },
+    "Enterococcus larvae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus lemanii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus malodoratus": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Enterococcus massiliensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus mediterraneensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus moraviensis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus mundtii": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Enterococcus nangangensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus olivae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus pallens": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Enterococcus phoeniculicola": {
+      "excluded_records": 2,
+      "included_records": 0,
+      "source_records": 2
+    },
+    "Enterococcus pingfangensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus plantarum": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus pseudoavium": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Enterococcus quebecensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus raffinosus": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Enterococcus ratti": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus rivorum": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Enterococcus rotai": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus saccharolyticus": {
+      "excluded_records": 1,
+      "included_records": 6,
+      "source_records": 7
+    },
+    "Enterococcus saigonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus silesiacus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus songbeiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus sulfureus": {
+      "excluded_records": 0,
+      "included_records": 5,
+      "source_records": 5
+    },
+    "Enterococcus termitis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus thailandicus": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus timonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus ureasiticus": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Enterococcus ureilyticus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus viikkiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus villorum": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Enterococcus wangshanyuanii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Enterococcus xiangfangensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Klebsiella aerogenes": {
+      "excluded_records": 0,
+      "included_records": 5,
+      "source_records": 5
+    },
+    "Klebsiella africana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Klebsiella electrica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Klebsiella grimontii": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Klebsiella michiganensis": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Klebsiella ornithinolytica": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Klebsiella oxytoca": {
+      "excluded_records": 1,
+      "included_records": 5,
+      "source_records": 6
+    },
+    "Klebsiella pasteurii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Klebsiella planticola": {
+      "excluded_records": 3,
+      "included_records": 2,
+      "source_records": 5
+    },
+    "Klebsiella pneumoniae": {
+      "excluded_records": 8,
+      "included_records": 58,
+      "source_records": 66
+    },
+    "Klebsiella quasipneumoniae": {
+      "excluded_records": 2,
+      "included_records": 11,
+      "source_records": 13
+    },
+    "Klebsiella quasivariicola": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Klebsiella terrigena": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Klebsiella variicola": {
+      "excluded_records": 2,
+      "included_records": 10,
+      "source_records": 12
+    },
+    "Legionella adelaidensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella anisa": {
+      "excluded_records": 2,
+      "included_records": 5,
+      "source_records": 7
+    },
+    "Legionella beliardensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella birminghamensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella brunensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella busanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella cardiaca": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella cherrii": {
+      "excluded_records": 2,
+      "included_records": 0,
+      "source_records": 2
+    },
+    "Legionella cincinnatiensis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella clemsonensis": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Legionella drancourtii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella dresdenensis": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Legionella drozanskii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella erythra": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella fairfieldensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella fallonii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella feeleii": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Legionella geestiana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella gratiana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella gresilensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella hackeliae": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella impletisoli": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Legionella indianapolisensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella israelensis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella jamestowniensis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella jordanis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella lansingensis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Legionella londiniensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella longbeachae": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella lytica": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Legionella maceachernii": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella massiliensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella micdadei": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella moravica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella nagasakiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella nautarum": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella norrlandica": {
+      "excluded_records": 0,
+      "included_records": 5,
+      "source_records": 5
+    },
+    "Legionella oakridgensis": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Legionella parisiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella pneumophila": {
+      "excluded_records": 11,
+      "included_records": 44,
+      "source_records": 55
+    },
+    "Legionella qingyii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella quateirensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella quinlivanii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella resiliens": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Legionella rowbothamii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella rubrilucens": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella sainthelensi": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella santicrucis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella saoudiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella septentrionalis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella shakespearei": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella spiritensis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella steelei": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella steigerwaltii": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella taurinensis": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella thermalis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella tucsonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella tunisiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella wadsworthii": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Legionella waltersii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella worsleiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Legionella yabuuchiae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Metapseudomonas otitidis": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Pseudomonas abietaniphila": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas abyssi": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Pseudomonas aeruginosa": {
+      "excluded_records": 1,
+      "included_records": 52,
+      "source_records": 53
+    },
+    "Pseudomonas agarici": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Pseudomonas akapageensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas alkylphenolica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas allii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas alliivorans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas alloputida": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas alvandae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas amygdali": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas anguilliseptica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas antarctica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas anuradhapurensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas arabinosi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas arcuscaelestis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas arenae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas arsenicoxydans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas asplenii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas asturiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas asuensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas atagonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas aylmerensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas azotoformans": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas baetica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas baltica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas batumici": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas beijingensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas benzenivorans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas bharatica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas bijieensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas bohemica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas borbori": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas boreofloridensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas brassicacearum": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas brassicae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas brenneri": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas bubulae": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas canadensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas cannabina": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas capsici": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas caricapapayae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas caspiana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas cedrina": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas cerasi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas ceruminis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas chlororaphis": {
+      "excluded_records": 2,
+      "included_records": 10,
+      "source_records": 12
+    },
+    "Pseudomonas cichorii": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas cimarronensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas citronellolis": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Pseudomonas citrullilanati": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas coleopterorum": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas congelans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas coronafaciens": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas corrugata": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas costantinii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas cremoricolorata": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas crudilactis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas cuatrocienegasensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas deceptionensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas defluvii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas delhiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas donghuensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas duriflava": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas edaphica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas endophytica": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas entomophila": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Pseudomonas eucalypticola": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas extremaustralis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas extremorientalis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas faucium": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas ficuserectae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas fildesensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas fjordensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas flexibilis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas floridensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas fluorescens": {
+      "excluded_records": 0,
+      "included_records": 5,
+      "source_records": 5
+    },
+    "Pseudomonas fluvialis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas fortuita": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas fragariae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas fragi": {
+      "excluded_records": 1,
+      "included_records": 2,
+      "source_records": 3
+    },
+    "Pseudomonas frederiksbergensis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas frigoris": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas fulva": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas fungipugnans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas germanica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas gessardii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas glareae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas glycinae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas glycinis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas graminis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas granadensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas gregormendelii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas grimontii": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas guariconensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas guezennei": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas guineae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas harudinis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas helleri": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas helmanticensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas huanghezhanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas huaxiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas hunanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas hutmensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas indica": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas iranica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas izuensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas japonica": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas jessenii": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas jilinensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas jinjuensis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas juntendi": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas kairouanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas karstica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas kielensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas kilonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas kitaguniensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas knackmussii": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas koreensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas kribbensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas kurunegalensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas kuykendallii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lactis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lactucae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas laurentiana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas laurylsulfativorans": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas leptonychotis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas libanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lini": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas linyingensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lopnurensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lundensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lurida": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas lutea": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas luteola": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas lyxosi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas machongensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas mandelii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas mangiferae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas mangrovi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas marginalis": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Pseudomonas marincola": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Pseudomonas massiliensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas matsuisoli": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas mediterranea": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas meliae": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas meridiana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas migulae": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas mohnii": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas monteilii": {
+      "excluded_records": 1,
+      "included_records": 3,
+      "source_records": 4
+    },
+    "Pseudomonas moorei": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas moraviensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas mosselii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas mucidolens": {
+      "excluded_records": 1,
+      "included_records": 1,
+      "source_records": 2
+    },
+    "Pseudomonas mucoides": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas multiresinivorans": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas nabeulensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas nanhaiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas neuropathica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas neustonica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas nicosulfuronedens": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas nitroreducens": {
+      "excluded_records": 0,
+      "included_records": 5,
+      "source_records": 5
+    },
+    "Pseudomonas oligotrophica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas orientalis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas oryzae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas oryzicola": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas oryzihabitans": {
+      "excluded_records": 0,
+      "included_records": 5,
+      "source_records": 5
+    },
+    "Pseudomonas ovata": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas paeninsulae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas palleroniana": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas palmensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas panipatensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas paracarnis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas paraeruginosa": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas parafulva": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas paralactis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas paraversuta": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas peli": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas persica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas petroselini": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas phenolilytica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas pisciculturae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas piscis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas plecoglossicida": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas poae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas pohangensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas populi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas pratensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas profundi": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas promysalinigenes": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas prosekii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas protegens": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas proteolytica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas psychrophila": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas putida": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Pseudomonas qingdaonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas quercus": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas reidholzensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas reinekei": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas rhizoryzae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas rhizosphaerae": {
+      "excluded_records": 1,
+      "included_records": 0,
+      "source_records": 1
+    },
+    "Pseudomonas rhodesiae": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas rustica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas saliphila": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas salomonii": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas saponiphila": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas saudimassiliensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas saudiphocaensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas savastanoi": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas schmalbachii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas sediminis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas segetis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas serbiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas sesami": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas sessilinigenes": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas shirazica": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas sichuanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas sihuiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas silesiensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas simiae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas soli": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas songnenensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas soyae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas spelaei": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas spirodelae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas stagnisoli": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas svalbardensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas synxantha": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas syringae": {
+      "excluded_records": 0,
+      "included_records": 4,
+      "source_records": 4
+    },
+    "Pseudomonas taeanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas taetrolens": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas taiwanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas thivervalensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas tianjinensis": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas tohonis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas tolaasii": {
+      "excluded_records": 1,
+      "included_records": 6,
+      "source_records": 7
+    },
+    "Pseudomonas tremae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas trivialis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas turukhanskensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas tussilaginis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas umsongensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas urethralis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas uvaldensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas vancouverensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas veronii": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas versuta": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas vesperimontis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas viciae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas viridiflava": {
+      "excluded_records": 0,
+      "included_records": 3,
+      "source_records": 3
+    },
+    "Pseudomonas viridinivis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas vlassakiae": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas vranovensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas wadenswilerensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas wayambapalatensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas weihenstephanensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas xionganensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas yamanorum": {
+      "excluded_records": 0,
+      "included_records": 2,
+      "source_records": 2
+    },
+    "Pseudomonas yangonensis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    },
+    "Pseudomonas zeiradicis": {
+      "excluded_records": 0,
+      "included_records": 1,
+      "source_records": 1
+    }
+  },
+  "required_neighbor_query_returned_labels": {
+    "Acinetobacter nosocomialis": [
+      {
+        "accession": "FJ860868.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "LC014121.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "LC014125.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "LC014148.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "MH880106.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "MT793125.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "PP449355.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "PP789764.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "PQ435180.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      },
+      {
+        "accession": "PZ717452.1",
+        "organism": "Acinetobacter nosocomialis",
+        "taxid": "106654"
+      }
+    ],
+    "Enterococcus lactis": [
+      {
+        "accession": "DQ255948.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "KF621060.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "KY210546.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "PZ417090.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "AY683836.2",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "KP688371.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "OR502297.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "PV383812.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "PV384052.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      },
+      {
+        "accession": "PZ856855.1",
+        "organism": "Enterococcus lactis",
+        "taxid": "357441"
+      }
+    ],
+    "Klebsiella quasipneumoniae": [
+      {
+        "accession": "EF154517.1",
+        "organism": "Klebsiella quasipneumoniae subsp. similipneumoniae",
+        "taxid": "1463164"
+      },
+      {
+        "accession": "HG933295.1",
+        "organism": "Klebsiella quasipneumoniae subsp. similipneumoniae",
+        "taxid": "1463164"
+      },
+      {
+        "accession": "HG933296.1",
+        "organism": "Klebsiella quasipneumoniae subsp. quasipneumoniae",
+        "taxid": "1667327"
+      },
+      {
+        "accession": "PP780051.1",
+        "organism": "Klebsiella quasipneumoniae subsp. similipneumoniae",
+        "taxid": "1463164"
+      },
+      {
+        "accession": "PP340490.1",
+        "organism": "Klebsiella quasipneumoniae",
+        "taxid": "1463165"
+      },
+      {
+        "accession": "KU359264.1",
+        "organism": "Klebsiella quasipneumoniae",
+        "taxid": "1463165"
+      },
+      {
+        "accession": "OP317242.1",
+        "organism": "Klebsiella quasipneumoniae",
+        "taxid": "1463165"
+      },
+      {
+        "accession": "OR567252.1",
+        "organism": "Klebsiella quasipneumoniae subsp. similipneumoniae",
+        "taxid": "1463164"
+      },
+      {
+        "accession": "PV800376.1",
+        "organism": "Klebsiella quasipneumoniae subsp. similipneumoniae",
+        "taxid": "1463164"
+      },
+      {
+        "accession": "QB451142.1",
+        "organism": "Klebsiella quasipneumoniae",
+        "taxid": "1463165"
+      }
+    ],
+    "Klebsiella variicola": [
+      {
+        "accession": "LC507453.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "OM432577.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "PV295198.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "HQ407252.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "KT428888.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "MW898673.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "PP406950.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "PP535549.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "PV876481.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      },
+      {
+        "accession": "QB226594.1",
+        "organism": "Klebsiella variicola",
+        "taxid": "244366"
+      }
+    ],
+    "Pseudomonas otitidis": [
+      {
+        "accession": "NR_043289.1",
+        "organism": "Metapseudomonas otitidis",
+        "taxid": "319939"
+      },
+      {
+        "accession": "EF687744.1",
+        "organism": "Metapseudomonas otitidis",
+        "taxid": "319939"
+      },
+      {
+        "accession": "MT790725.1",
+        "organism": "Metapseudomonas otitidis",
+        "taxid": "319939"
+      },
+      {
+        "accession": "OZ593715.1",
+        "organism": "Metapseudomonas otitidis",
+        "taxid": "319939"
+      }
+    ],
+    "Pseudomonas paraeruginosa": [
+      {
+        "accession": "KC522362.1",
+        "organism": "Pseudomonas paraeruginosa",
+        "taxid": "2994495"
+      },
+      {
+        "accession": "PQ269270.1",
+        "organism": "Pseudomonas paraeruginosa",
+        "taxid": "2994495"
+      },
+      {
+        "accession": "PX780680.1",
+        "organism": "Pseudomonas paraeruginosa",
+        "taxid": "2994495"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "source_records": 1050,
+  "status": "bounded_panel",
+  "unique_included_sequences": 501,
+  "unresolved_label_competitors_included": 0
+}
