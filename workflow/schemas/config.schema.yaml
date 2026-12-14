@@ -1,0 +1,527 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+description: RiboSnake analysis configuration. Runtime and scheduler settings belong
+  in profiles.
+type: object
+required:
+- pepfile
+- metadata
+- testing
+- include-data-prep
+- longitudinal
+- bowtie
+- Modus
+- datatype
+- input
+- data
+- output
+- remove-columns
+- threads
+- adapter1
+- adapter2
+- metadata-parameters
+- ancom
+- database
+- primertrimming
+- sequence_joining
+- filtering
+- classification
+- clustering
+- rarefaction
+- diversity
+- dada2-paired
+- dada2-single
+- longitudinal-params
+properties:
+  pepfile:
+    type: string
+    minLength: 1
+  metadata:
+    type: string
+    minLength: 1
+  sample-sheet:
+    type: string
+    minLength: 1
+  sample-info:
+    type: string
+    minLength: 1
+  testing:
+    type: boolean
+  include-data-prep:
+    type: boolean
+  longitudinal:
+    type: boolean
+  bowtie:
+    type: boolean
+  Modus:
+    enum:
+    - DADA2
+    - vsearch
+    - reduced
+  datatype:
+    enum:
+    - SampleData[PairedEndSequencesWithQuality]
+    - SampleData[SequencesWithQuality]
+  input:
+    type: string
+    minLength: 1
+  data:
+    type: string
+    minLength: 1
+  output:
+    type: string
+    minLength: 1
+  remove-columns:
+    type: array
+    items:
+      type: string
+      minLength: 1
+    uniqueItems: true
+  threads:
+    type: integer
+    minimum: 1
+  adapter1:
+    type: string
+    minLength: 1
+  adapter2:
+    type: string
+    minLength: 1
+  metadata-parameters:
+    type: object
+    required:
+    - taxa-heatmap-column
+    - beta-metadata-column
+    - gneiss-metadata-column
+    - absolute-taxa-name
+    - cluster
+    properties:
+      taxa-heatmap-column:
+        type: string
+        minLength: 1
+      beta-metadata-column:
+        type: string
+        minLength: 1
+      gneiss-metadata-column:
+        type: string
+        minLength: 1
+      absolute-taxa-name:
+        type: string
+        minLength: 1
+      cluster:
+        enum:
+        - features
+        - samples
+        - both
+        - none
+  ancom:
+    type: object
+    required:
+    - metadata-column
+    properties:
+      metadata-column:
+        type: array
+        items:
+          type: string
+          minLength: 1
+        uniqueItems: true
+  database:
+    type: object
+    required:
+    - Silva
+    - Greengenes
+    - NCBI
+    - download-path-seq
+    - download-path-tax
+    - kraken-db
+    - ref-genome
+    - gg2-seq
+    - gg2-tax
+    - NCBI-query
+    properties:
+      Silva:
+        type: boolean
+      Greengenes:
+        type: boolean
+      NCBI:
+        type: boolean
+      download-path-seq:
+        type: string
+        minLength: 1
+      download-path-tax:
+        type: string
+        minLength: 1
+      kraken-db:
+        type: string
+        minLength: 1
+      ref-genome:
+        type: string
+        minLength: 1
+      gg2-seq:
+        type: string
+        minLength: 1
+      gg2-tax:
+        type: string
+        minLength: 1
+      NCBI-query:
+        type: string
+        minLength: 1
+    oneOf:
+    - properties:
+        Silva:
+          const: true
+        Greengenes:
+          const: false
+        NCBI:
+          const: false
+    - properties:
+        Silva:
+          const: false
+        Greengenes:
+          const: true
+        NCBI:
+          const: false
+    - properties:
+        Silva:
+          const: false
+        Greengenes:
+          const: false
+        NCBI:
+          const: true
+  primertrimming:
+    type: object
+    required:
+    - forward
+    - reverse
+    - error_rate
+    - rep_times
+    - overlap
+    - min_length
+    properties:
+      forward:
+        type: string
+        minLength: 1
+      reverse:
+        type: string
+        minLength: 1
+      error_rate:
+        type: number
+        minimum: 0
+        maximum: 1
+      rep_times:
+        type: integer
+        minimum: 1
+      overlap:
+        type: integer
+        minimum: 1
+      min_length:
+        type: integer
+        minimum: 0
+  sequence_joining:
+    type: object
+    required:
+    - seq_join_length
+    - minlen
+    - maxdiffs
+    - threads
+    properties:
+      seq_join_length:
+        type: integer
+        minimum: 1
+      minlen:
+        type: integer
+        minimum: 1
+      maxdiffs:
+        type: integer
+        minimum: 0
+      threads:
+        type: integer
+        minimum: 1
+  filtering:
+    type: object
+    required:
+    - relative-abundance-filter
+    - min-seq-length
+    - phred-score
+    - max-ambiguity
+    - min-length-frac
+    - chimera-minh
+    - perc-identity
+    - perc-query-aligned
+    properties:
+      relative-abundance-filter:
+        type: number
+        minimum: 0
+        maximum: 1
+      min-seq-length:
+        type: integer
+        minimum: 1
+      phred-score:
+        type: integer
+        minimum: 0
+      max-ambiguity:
+        type: integer
+        minimum: 0
+      min-length-frac:
+        type: number
+        minimum: 0
+        maximum: 1
+      chimera-minh:
+        type: number
+        minimum: 0
+      perc-identity:
+        type: number
+        minimum: 0
+        maximum: 1
+      perc-query-aligned:
+        type: number
+        minimum: 0
+        maximum: 1
+  classification:
+    type: object
+    required:
+    - perc-identity
+    - maxaccepts
+    - maxrejects
+    - query-cov
+    - min-consensus
+    properties:
+      perc-identity:
+        type: number
+        minimum: 0
+        maximum: 1
+      maxaccepts:
+        anyOf:
+        - type: integer
+          minimum: 1
+        - const: all
+      maxrejects:
+        anyOf:
+        - type: integer
+          minimum: 1
+        - const: all
+      query-cov:
+        type: number
+        minimum: 0
+        maximum: 1
+      min-consensus:
+        type: number
+        minimum: 0
+        maximum: 1
+  clustering:
+    type: object
+    required:
+    - perc-identity
+    properties:
+      perc-identity:
+        type: number
+        minimum: 0
+        maximum: 1
+  rarefaction:
+    type: object
+    required:
+    - max-depth
+    - sampling_depth
+    - repeats
+    - metric
+    - clustering_method
+    properties:
+      max-depth:
+        type: integer
+        minimum: 1
+      sampling_depth:
+        type: integer
+        minimum: 1
+      repeats:
+        type: integer
+        minimum: 1
+      metric:
+        type: string
+        minLength: 1
+      clustering_method:
+        enum:
+        - nj
+        - upgma
+  diversity:
+    type: object
+    required:
+    - alpha
+    - beta
+    properties:
+      alpha:
+        type: object
+        required:
+        - diversity-metric
+        - phylogeny-metric
+        - correlation-method
+        properties:
+          diversity-metric:
+            type: array
+            items:
+              type: string
+              minLength: 1
+            uniqueItems: true
+          phylogeny-metric:
+            type: array
+            items:
+              type: string
+              minLength: 1
+            uniqueItems: true
+          correlation-method:
+            enum:
+            - spearman
+            - pearson
+      beta:
+        type: object
+        required:
+        - diversity-metric
+        - phylogeny-metric
+        - diversity-pseudocount
+        - diversity-n-jobs
+        - correlation-method
+        - correlation-permutations
+        - phylogeny-variance-adjusted
+        properties:
+          diversity-metric:
+            type: array
+            items:
+              type: string
+              minLength: 1
+            uniqueItems: true
+          phylogeny-metric:
+            type: array
+            items:
+              type: string
+              minLength: 1
+            uniqueItems: true
+          diversity-pseudocount:
+            type: number
+            minimum: 0
+          diversity-n-jobs:
+            type: integer
+            minimum: 1
+          correlation-method:
+            enum:
+            - spearman
+            - pearson
+          correlation-permutations:
+            type: integer
+            minimum: 1
+          phylogeny-variance-adjusted:
+            type: boolean
+  dada2-paired:
+    type: object
+    required:
+    - pooling-method
+    - chimera-method
+    - trunc-q
+    - min-fold-parent-over-abundance
+    - n-reads-learn
+    - trunc-len-f
+    - trim-left-f
+    - max-ee-f
+    - trunc-len-r
+    - trim-left-r
+    - max-ee-r
+    - min-overlap
+    properties:
+      pooling-method:
+        enum:
+        - independent
+        - pseudo
+      chimera-method:
+        enum:
+        - none
+        - consensus
+        - pooled
+      trunc-q:
+        type: integer
+        minimum: 0
+      min-fold-parent-over-abundance:
+        type: number
+        minimum: 1
+      n-reads-learn:
+        type: integer
+        minimum: 1
+      trunc-len-f:
+        type: integer
+        minimum: 0
+      trim-left-f:
+        type: integer
+        minimum: 0
+      max-ee-f:
+        type: number
+        exclusiveMinimum: 0
+      trunc-len-r:
+        type: integer
+        minimum: 0
+      trim-left-r:
+        type: integer
+        minimum: 0
+      max-ee-r:
+        type: number
+        exclusiveMinimum: 0
+      min-overlap:
+        type: integer
+        minimum: 1
+  dada2-single:
+    type: object
+    required:
+    - pooling-method
+    - chimera-method
+    - trunc-q
+    - min-fold-parent-over-abundance
+    - n-reads-learn
+    - trunc-len
+    - trim-left
+    - max-ee
+    properties:
+      pooling-method:
+        enum:
+        - independent
+        - pseudo
+      chimera-method:
+        enum:
+        - none
+        - consensus
+        - pooled
+      trunc-q:
+        type: integer
+        minimum: 0
+      min-fold-parent-over-abundance:
+        type: number
+        minimum: 1
+      n-reads-learn:
+        type: integer
+        minimum: 1
+      trunc-len:
+        type: integer
+        minimum: 0
+      trim-left:
+        type: integer
+        minimum: 0
+      max-ee:
+        type: number
+        exclusiveMinimum: 0
+  longitudinal-params:
+    type: object
+    required:
+    - state_column
+    - individual_id_column
+    - metric
+    - group
+    - random-effects
+    properties:
+      state_column:
+        type: string
+        minLength: 1
+      individual_id_column:
+        type: string
+        minLength: 1
+      metric:
+        type: string
+        minLength: 1
+      group:
+        type: string
+        minLength: 1
+      random-effects:
+        type: string
+        minLength: 1

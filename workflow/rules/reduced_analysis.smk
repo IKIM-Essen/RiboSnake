@@ -1,6 +1,6 @@
 rule include_metadata:
     input:
-        "config/pep/sample.tsv",
+        metadata=SAMPLE_SHEET,
     output:
         report(
             "results/{date}/visual/report/sample.tsv",
@@ -12,7 +12,7 @@ rule include_metadata:
     conda:
         "../envs/python.yaml"
     shell:
-        "cp {input} {output}"
+        "cp {input.metadata:q} {output:q}"
 
 
 rule rank_abundance:
@@ -203,7 +203,8 @@ rule demux_stats:
 
 rule taxa_heatmap:
     input:
-        "results/{date}/out/taxa_collapsed.qza",
+        table="results/{date}/out/taxa_collapsed.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/heatmap.qzv",
     params:
@@ -215,8 +216,8 @@ rule taxa_heatmap:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime feature-table heatmap "
-        "--i-table {input} "
-        "--m-sample-metadata-file config/pep/sample.tsv "
+        "--i-table {input.table:q} "
+        "--m-sample-metadata-file {input.metadata:q} "
         "--m-sample-metadata-column {params.metadata} "
         "--p-cluster {params.cluster} "
         "--o-visualization {output} "
@@ -227,6 +228,7 @@ rule taxa_barplot:
     input:
         table="results/{date}/out/table-taxa-filtered.qza",  #"results/{date}/out/table-cluster-filtered.qza",
         taxonomy="results/{date}/out/taxonomy.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/taxa-bar-plots.qzv",
     log:
@@ -237,7 +239,7 @@ rule taxa_barplot:
         "qiime taxa barplot "
         "--i-table {input.table} "
         "--i-taxonomy {input.taxonomy} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--m-metadata-file {input.metadata:q} "
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
@@ -345,7 +347,8 @@ rule binary_heatmap:
 
 rule absolute_taxa:
     input:
-        "results/{date}/out/table.from_biom_w_taxonomy-featcount.txt",
+        table="results/{date}/out/table.from_biom_w_taxonomy-featcount.txt",
+        metadata=SAMPLE_SHEET,
     output:
         report(
             "results/{date}/visual/absolute-taxabar-plot.html",
@@ -355,7 +358,6 @@ rule absolute_taxa:
         ),
     params:
         samplename=config["metadata-parameters"]["absolute-taxa-name"],
-        metadata="config/pep/sample.tsv",
     log:
         "logs/{date}/visualisation/absolute_taxabarplot.log",
     conda:
@@ -396,12 +398,12 @@ rule empress_tree:
     input:
         tree="results/{date}/visual/rooted-tree.qza",
         table="results/{date}/out/table-cluster-filtered.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/empress-community.qzv",
     log:
         "logs/{date}/visualisation/empress-treeviewer.log",
     params:
-        metadata="config/pep/sample.tsv",
         taxonomy="results/{date}/out/taxonomy.qza",
     conda:
         "../envs/qiime-only-env.yaml"
@@ -409,7 +411,7 @@ rule empress_tree:
         "qiime empress community-plot "
         "--i-tree {input.tree} "
         "--i-feature-table {input.table} "
-        "--m-sample-metadata-file {params.metadata} "
+        "--m-sample-metadata-file {input.metadata:q} "
         "--m-feature-metadata-file {params.taxonomy} "
         "--p-filter-extra-samples "
         "--p-filter-missing-features "
@@ -614,6 +616,8 @@ if config["Modus"] == "DADA2":
 
     rule snakemake_report:
         input:
+            "results/{date}/out/config_parameters.html",
+            "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/heatmap_binary.html",
             "results/{date}/visual/report/heatmap.svg",
             "results/{date}/visual/unzipped",
@@ -624,15 +628,15 @@ if config["Modus"] == "DADA2":
         output:
             "results/{date}/out/report.zip",
         params:
-            for_testing=get_if_testing("--snakefile ../workflow/Snakefile"),
+            snakefile=workflow.main_snakefile,
+            workdir=str(Path.cwd()),
+            effective_config=lambda wildcards: config,
         log:
             "logs/{date}/outputs/snakemake-report.log",
         conda:
             "../envs/snakemake.yaml"
-        shell:
-            "snakemake --nolock --report {output} "
-            "{params.for_testing} "
-            "> {log} 2>&1"
+        script:
+            "../scripts/snakemake_report.py"
 
     rule zip_report:
         input:
@@ -651,6 +655,7 @@ if config["Modus"] == "DADA2":
             "results/{date}/visual/absolute-taxabar-plot.html",
             "results/{date}/out/kraken.tar.gz",
             "results/{date}/out/config_parameters.html",
+            "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/report/rank-abundance/plots",
             "results/{date}/visual/allfilter.html",
             report="results/{date}/out/report.zip",
@@ -658,21 +663,27 @@ if config["Modus"] == "DADA2":
             "results/{date}/{date}.tar.gz",
         params:
             outpath=config["output"],
+            archive_sources=lambda wildcards, input: [
+                argument
+                for source in input
+                for argument in (
+                    f"--directory={Path(source).absolute().parent}",
+                    f"--add-file={Path(source).name}",
+                )
+            ],
         log:
             "logs/{date}/outputs/zip-report.log",
         conda:
             "../envs/snakemake.yaml"
         shell:
             """
-            mkdir -p results/{wildcards.date}/16S-report/
-            mkdir -p results/{wildcards.date}/16S-report/additional/
-            cp -r {input} results/{wildcards.date}/16S-report/additional/
-            rm results/{wildcards.date}/16S-report/additional/report.zip
-            cp {input.report} results/{wildcards.date}/16S-report/
-            tar -czvf results/{wildcards.date}/{wildcards.date}.tar.gz results/{wildcards.date}/16S-report/
-            mkdir -p {params.outpath}
-            cp results/{wildcards.date}/{wildcards.date}.tar.gz {params.outpath}
-            rm -r results/{wildcards.date}/16S-report
+            exec > {log:q} 2>&1
+            tar -czvf {output:q} \\
+                --transform='flags=r;s,^,results/{wildcards.date}/16S-report/additional/,' \\
+                --transform='flags=r;s,^results/{wildcards.date}/16S-report/additional/report[.]zip$,results/{wildcards.date}/16S-report/report.zip,' \\
+                {params.archive_sources:q}
+            mkdir -p {params.outpath:q}
+            cp {output:q} {params.outpath:q}
             """
 
 
@@ -770,6 +781,8 @@ if config["Modus"] == "reduced":
 
     rule snakemake_report:
         input:
+            "results/{date}/out/config_parameters.html",
+            "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/report/taxa_collapsed_absolute.tsv",
             "results/{date}/visual/report/taxa_collapsed_relative.tsv",
             "results/{date}/visual/heatmap_binary.html",
@@ -783,15 +796,15 @@ if config["Modus"] == "reduced":
         output:
             "results/{date}/out/report.zip",
         params:
-            for_testing=get_if_testing("--snakefile ../workflow/Snakefile"),
+            snakefile=workflow.main_snakefile,
+            workdir=str(Path.cwd()),
+            effective_config=lambda wildcards: config,
         log:
             "logs/{date}/outputs/snakemake-report.log",
         conda:
             "../envs/snakemake.yaml"
-        shell:
-            "snakemake --nolock --report {output} "
-            "{params.for_testing} "
-            "> {log} 2>&1"
+        script:
+            "../scripts/snakemake_report.py"
 
     rule all_filter:
         input:
@@ -837,6 +850,7 @@ if config["Modus"] == "reduced":
             "results/{date}/visual/absolute-taxabar-plot.html",
             "results/{date}/out/kraken.tar.gz",
             "results/{date}/out/config_parameters.html",
+            "results/{date}/out/config.effective.yaml",
             "results/{date}/visual/report/rank-abundance/plots",
             "results/{date}/visual/allfilter.html",
             report="results/{date}/out/report.zip",
@@ -844,21 +858,27 @@ if config["Modus"] == "reduced":
             "results/{date}/{date}.tar.gz",
         params:
             outpath=config["output"],
+            archive_sources=lambda wildcards, input: [
+                argument
+                for source in input
+                for argument in (
+                    f"--directory={Path(source).absolute().parent}",
+                    f"--add-file={Path(source).name}",
+                )
+            ],
         log:
             "logs/{date}/outputs/zip-report.log",
         conda:
             "../envs/snakemake.yaml"
         shell:
             """
-            mkdir -p results/{wildcards.date}/16S-report/
-            mkdir -p results/{wildcards.date}/16S-report/additional/
-            cp -r {input} results/{wildcards.date}/16S-report/additional/
-            rm results/{wildcards.date}/16S-report/additional/report.zip
-            cp {input.report} results/{wildcards.date}/16S-report/
-            tar -czvf results/{wildcards.date}/{wildcards.date}.tar.gz results/{wildcards.date}/16S-report/
-            mkdir -p {params.outpath}
-            cp results/{wildcards.date}/{wildcards.date}.tar.gz {params.outpath}
-            rm -r results/{wildcards.date}/16S-report
+            exec > {log:q} 2>&1
+            tar -czvf {output:q} \\
+                --transform='flags=r;s,^,results/{wildcards.date}/16S-report/additional/,' \\
+                --transform='flags=r;s,^results/{wildcards.date}/16S-report/additional/report[.]zip$,results/{wildcards.date}/16S-report/report.zip,' \\
+                {params.archive_sources:q}
+            mkdir -p {params.outpath:q}
+            cp {output:q} {params.outpath:q}
             """
 
 
@@ -871,13 +891,13 @@ rule compress_kraken:
     output:
         "results/{date}/out/kraken.tar.gz",
     params:
-        directory="results/{date}/out/kraken/",
+        directory=lambda wildcards, input: str(Path(input[0]).parent),
     log:
         "logs/{date}/outputs/kraken-compress.log",
     conda:
         "../envs/snakemake.yaml"
     shell:
-        "tar -czvf {output} {params.directory} "
+        "tar -czvf {output:q} {params.directory:q} "
 
 
 if config["bowtie"] == False:
@@ -900,10 +920,17 @@ if config["bowtie"] == False:
 
 rule export_parameters:
     input:
-        "config/config.yaml",
+        configfiles=workflow.configfiles,
+    params:
+        effective_config=lambda wildcards: config,
     output:
-        report(
+        html=report(
             "results/{date}/out/config_parameters.html",
+            caption="../report/parameter-summary.rst",
+            category="4. Qualitycontrol",
+        ),
+        config=report(
+            "results/{date}/out/config.effective.yaml",
             caption="../report/parameter-summary.rst",
             category="4. Qualitycontrol",
         ),
@@ -926,6 +953,5 @@ rule concatenate_logs:
         "logs/{date}_logs.tar.gz",
     shell:
         """
-        tar -czvf {output} logs/{wildcards.date}/
-        rm -r logs/{wildcards.date}
+        tar -czvf {output:q} logs/{wildcards.date:q}/
         """

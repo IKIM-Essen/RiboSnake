@@ -1,3 +1,17 @@
+from snakemake.exceptions import WorkflowError
+
+if config["datatype"] == "SampleData[SequencesWithQuality]" and config["Modus"] in {
+    "vsearch",
+    "reduced",
+}:
+    raise WorkflowError(
+        "Single-end vsearch/reduced runs are disabled: the current analysis "
+        "graphs and reports require joined paired-end reads. Supply paired-end "
+        "data, or explicitly review whether the different DADA2 single-end "
+        "method is appropriate for this analysis."
+    )
+
+
 rule get_database:
     output:
         genomic=temp("resources/ref-genome.fna.gz"),
@@ -31,8 +45,8 @@ rule get_database:
 #       "2> {log}"
 rule unzip_ref_gen:
     input:
-        "resources/ref-genome.fna.gz",
-        "results/validate_metadata.ok",
+        archive="resources/ref-genome.fna.gz",
+        validated="results/validate_metadata.ok",
     output:
         temp("resources/ref-genome.fna"),
     log:
@@ -40,7 +54,7 @@ rule unzip_ref_gen:
     conda:
         "../envs/python.yaml"
     shell:
-        "gzip -dc {input} > {output} 2> {log}; "
+        "gzip -dc {input.archive:q} > {output:q} 2> {log:q}; "
 
 
 rule lower_to_upper:
@@ -67,10 +81,10 @@ rule import_ref_genome:
         "../envs/qiime-only-env.yaml"
     shell:
         "qiime tools import "
-        "--input-path {input} "
-        "--output-path {output} "
+        "--input-path {input:q} "
+        "--output-path {output:q} "
         "--type 'FeatureData[Sequence]' "
-        "2> {log} "
+        "2> {log:q} "
 
 
 rule unzip_kraken:
@@ -86,7 +100,7 @@ rule unzip_kraken:
         "cd resources; "
         "mkdir filtering-database; "
         "cd ..;"
-        "tar -zxvf {input} --directory resources/filtering-database;"
+        "tar -zxvf {input:q} --directory resources/filtering-database;"
         "cd resources/filtering-database;"
         "cp */* .;"
         "cd ..;"
@@ -97,12 +111,14 @@ if config["bowtie"] == False:
 
     rule read_samples:
         input:
-            tsv="config/pep/sample.tsv",
-            info="config/pep/sample_info.txt",
+            tsv=SAMPLE_SHEET,
+            info=SAMPLE_INFO,
+            reads=lambda wildcards: get_input_reads(),
+            validated="results/validate_metadata.ok",
         output:
             temp("results/{date}/out/demux-paired-end.qza"),
         params:
-            direc=get_data_dir(),
+            direc=lambda wildcards: get_data_dir(),
             datatype=config["datatype"],
         log:
             "logs/{date}/preprocessing/read-samples.log",
@@ -110,11 +126,11 @@ if config["bowtie"] == False:
             "../envs/qiime-only-env.yaml"
         shell:
             "qiime tools import "
-            "--type {params.datatype} "
-            "--input-path {params.direc} "
+            "--type {params.datatype:q} "
+            "--input-path {params.direc:q} "
             "--input-format CasavaOneEightSingleLanePerSampleDirFmt "
-            "--output-path {output} "
-            "2> {log} "
+            "--output-path {output:q} "
+            "2> {log:q} "
 
 
 if (
@@ -132,8 +148,9 @@ if (
                 "results/{{date}}/bowtie/data/{names}_L001_R2_001.fastq.gz",
                 names=get_reads_for_kraken(),
             ),
-            tsv="config/pep/sample.tsv",
-            info="config/pep/sample_info.txt",
+            tsv=SAMPLE_SHEET,
+            info=SAMPLE_INFO,
+            validated="results/validate_metadata.ok",
         output:
             temp("results/{date}/out/demux-paired-end.qza"),
         params:
@@ -145,11 +162,11 @@ if (
             "../envs/qiime-only-env.yaml"
         shell:
             "qiime tools import "
-            "--type {params.datatype} "
-            "--input-path {params.dirc} "
+            "--type {params.datatype:q} "
+            "--input-path {params.dirc:q} "
             "--input-format CasavaOneEightSingleLanePerSampleDirFmt "
-            "--output-path {output} "
-            "2> {log} "
+            "--output-path {output:q} "
+            "2> {log:q} "
 
 
 if (
@@ -163,8 +180,9 @@ if (
                 "results/{{date}}/bowtie/data/{names}_L001_R1_001.fastq.gz",
                 names=get_reads_for_kraken(),
             ),
-            tsv="config/pep/sample.tsv",
-            info="config/pep/sample_info.txt",
+            tsv=SAMPLE_SHEET,
+            info=SAMPLE_INFO,
+            validated="results/validate_metadata.ok",
         output:
             temp("results/{date}/out/demux-paired-end.qza"),
         params:
@@ -176,11 +194,11 @@ if (
             "../envs/qiime-only-env.yaml"
         shell:
             "qiime tools import "
-            "--type {params.datatype} "
-            "--input-path {params.dirc} "
+            "--type {params.datatype:q} "
+            "--input-path {params.dirc:q} "
             "--input-format CasavaOneEightSingleLanePerSampleDirFmt "
-            "--output-path {output} "
-            "2> {log} "
+            "--output-path {output:q} "
+            "2> {log:q} "
 
 
 if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
@@ -190,6 +208,7 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
             "results/{date}/out/demux-paired-end.qza",
         output:
             temp("results/{date}/out/trimmed-seqs.qza"),
+        threads: config["threads"]
         params:
             datatype=config["datatype"],
             adapter1=config["adapter1"],
@@ -200,7 +219,9 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
             rep_times=config["primertrimming"]["rep_times"],
             overlap=config["primertrimming"]["overlap"],
             min_length=config["primertrimming"]["min_length"],
-            threads=config["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads, config["threads"], "threads"
+            ),
         log:
             "logs/{date}/preprocessing/trim-paired.log",
         conda:
@@ -210,7 +231,7 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
             if [[ '${params.datatype}' == '$SampleData[PairedEndSequencesWithQuality]' ]] 
             then 
                 qiime cutadapt trim-paired \
-                --i-demultiplexed-sequences {input} \
+                --i-demultiplexed-sequences {input:q} \
                 --p-cores {params.threads} \
                 --p-adapter-f {params.adapter1} \
                 --p-front-f {params.primer1} \
@@ -220,11 +241,11 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
                 --p-times {params.rep_times} \
                 --p-overlap {params.overlap} \
                 --p-minimum-length {params.min_length} \
-                --o-trimmed-sequences {output} \
-                --verbose 2> {log}
+                --o-trimmed-sequences {output:q} \
+                --verbose 2> {log:q}
             else 
                 qiime cutadapt trim-single \
-                --i-demultiplexed-sequences {input} \
+                --i-demultiplexed-sequences {input:q} \
                 --p-cores {params.threads} \
                 --p-adapter {params.primer1} \
                 --p-front {params.primer2} \
@@ -232,8 +253,8 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
                 --p-times {params.rep_times} \
                 --p-overlap {params.overlap} \
                 --p-minimum-length {params.min_length} \
-                --o-trimmed-sequences {output} \
-                --verbose 2> {log}
+                --o-trimmed-sequences {output:q} \
+                --verbose 2> {log:q}
             fi
             """
 
@@ -249,6 +270,7 @@ if (
             "results/{date}/out/trimmed-seqs.qza",
         output:
             temp("results/{date}/out/joined-seqs.qza"),
+        threads: config["sequence_joining"]["threads"]
         params:
             minovlen=config["sequence_joining"]["seq_join_length"],
             minlen=config["sequence_joining"]["minlen"],
@@ -257,18 +279,22 @@ if (
             #qminout=config["sequence_joining"]["qminout"],
             #qmax=config["sequence_joining"]["qmax"],
             #qmaxout=config["sequence_joining"]["qmaxout"],
-            threads=config["sequence_joining"]["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads,
+                config["sequence_joining"]["threads"],
+                "sequence_joining.threads",
+            ),
         log:
             "logs/{date}/preprocessing/join-ends.log",
         conda:
             "../envs/qiime-only-env.yaml"
         shell:
             "qiime vsearch merge-pairs "
-            "--i-demultiplexed-seqs {input} "
+            "--i-demultiplexed-seqs {input:q} "
             "--p-allowmergestagger "
             "--p-minovlen {params.minovlen} "
             "--p-minlen {params.minlen} "
             "--p-maxdiffs {params.maxdiffs} "
             "--p-threads {params.threads} "
-            "--o-merged-sequences {output} "
-            "--verbose 2> {log}"
+            "--o-merged-sequences {output:q} "
+            "--verbose 2> {log:q}"

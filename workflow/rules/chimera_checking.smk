@@ -30,10 +30,14 @@ rule chimera_taxonomy:
         reference_taxonomy="resources/ref-taxa.qza",
     output:
         "results/{date}/out/chimera_taxonomy.qza",
+    threads: 4
     params:
         perc_identity=config["classification"]["perc-identity"],
         maxaccepts=config["classification"]["maxaccepts"],
         maxrejects=config["classification"]["maxrejects"],
+        threads=lambda wildcards, threads: require_tool_threads(
+            threads, 4, "chimera_taxonomy fixed thread count"
+        ),
     log:
         "logs/{date}/chimera-checking/chimera-taxonomy.log",
     conda:
@@ -46,7 +50,7 @@ rule chimera_taxonomy:
         "--p-maxaccepts {params.maxaccepts} "
         "--p-maxrejects {params.maxrejects} "
         "--p-perc-identity {params.perc_identity} "
-        "--p-threads 4 "
+        "--p-threads {params.threads} "
         "--o-classification {output} "
         "--verbose"
 
@@ -55,6 +59,7 @@ rule taxa_barplot_chimera:
     input:
         table="results/{date}/out/table-chimeras.qza",  #"results/{date}/out/table-cluster-filtered.qza",
         taxonomy="results/{date}/out/chimera_taxonomy.qza",
+        metadata=SAMPLE_SHEET,
     output:
         "results/{date}/visual/taxa-bar-plots-chimeras.qzv",
     log:
@@ -65,5 +70,5 @@ rule taxa_barplot_chimera:
         "qiime taxa barplot "
         "--i-table {input.table} "
         "--i-taxonomy {input.taxonomy} "
-        "--m-metadata-file config/pep/sample.tsv "
+        "--m-metadata-file {input.metadata:q} "
         "--o-visualization {output}"

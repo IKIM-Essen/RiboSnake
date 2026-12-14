@@ -1,14 +1,49 @@
-# General configuration settings
+# Run configuration
 
-To configure the workflow to your needs, change the settings in config/config.yaml. The default parameters were determined by using test data holding a MOCK community as positive
-control. The parameters were set to values that allowed to retrieve all bacterial genera in the MOCK community.
+`config/config.yaml` supplies the existing scientific defaults. Pass an additional YAML file with `--configfile` to override them; `--config` overrides both. The JSON Schema in `workflow/schemas/config.schema.yaml` checks types, required keys, mode names and numeric bounds before a job can start. It does not establish that a scientifically valid choice is appropriate for your samples.
 
-## Metadata sheets
+Choose `Modus: DADA2`, `vsearch` or `reduced`. Single-end inputs are currently supported only for DADA2 with `bowtie: false`; other single-end combinations stop with an explanation because the legacy graphs require further scientific review. Paired inputs retain all three modes. Enable exactly one of `database.Silva`, `database.Greengenes` and `database.NCBI`.
 
-You need to fill out the <em>metadata.txt</em> according to your needs. It holds all numeric and categorical metadata information of your data. Please be careful while filling out
-this file, and make sure you don't miss a tab to separate the columns and look for spelling mistakes. Those can lead to problems in the analysis further down and are quite annoying
-to look for.
+## File roles and paths
 
-The two files <em>sample_info.txt</em> and <em>sample.tsv</em>, are filled out automatically, if the variable `include-data-prep` is set to <em>true</em> in the config file and you
-are running the command `snakemake --cores $N --use-conda data_prep`.
-Please set this variable to <em>false</em> when the data_prep step is done.
+`metadata` is a comma-separated source table. It must contain `sample_name` and `run_date`. Every biological sample must have a unique, nonempty ID and the same run date. A run date may contain letters, numbers, dots, underscores and hyphens, beginning with a letter or number; spaces, directory separators and `..` are rejected. An ISO date such as `2026-12-14` is suitable.
+
+The optional `#q2:types` row describes metadata columns as `numeric` or `categorical`. This row is not a sample. Metadata-driven outputs use those annotations. Select actual column names under `metadata-parameters` and `ancom`; remove unsuitable columns with `remove-columns`.
+
+`sample-sheet` is the tab-separated QIIME table, beginning with a `sample-ID` column. `sample-info` is the comma-separated read inventory, containing `sample-ID`, `run_date`, `path1`, and `path2` for paired data. All three tables must describe the same samples. Paths are relative to the working directory, not to the location of the table.
+
+The default sample-table paths are beside `pepfile`. The existing default is:
+
+```yaml
+pepfile: config/pep/config.yaml
+metadata: config/pep/metadata.txt
+# These optional entries make the default paths explicit:
+sample-sheet: config/pep/sample.tsv
+sample-info: config/pep/sample_info.txt
+```
+
+For an existing input directory, write the inventory directly. All declared FASTQs must share one directory for the CASAVA import, and that directory must not contain undeclared FASTQs. Each sample has one `L001` file for each expected direction. The filenames are `<sample-ID>_<sample-number>_L001_R1_001.fastq.gz` and, for paired data, the corresponding `R2` file. Multi-lane consolidation is not performed implicitly.
+
+## Optional preparation
+
+`data_prep` copies selected reads from `input` to `<data>/<run_date>` and writes both tables. Use an analysis-specific destination on the correct filesystem. Preparation validates the full selected read set before copying. Repeating preparation verifies existing files by size and SHA-256 content and reuses matching copies. This explicit verification reads those files; normal analysis resume does not rerun preparation. A differing existing file is retained and causes an actionable failure; preparation does not silently replace another run's data.
+
+```bash
+snakemake --profile profiles/local --cores 1 \
+  --configfile config/my-run.yaml \
+  --config include-data-prep=true -- data_prep
+```
+
+Set `include-data-prep: false` for the following analysis invocation. Bootstrap does not require the two output sample tables to exist yet. Metadata export preserves the historical convention of replacing empty or pandas-recognized missing optional cells with `0`; review missingness before scientific interpretation. Sample identifiers and run names are preserved literally, including a sample ID such as `NA`. The sample sheet must match the source metadata's exported values and type row; editing raw metadata alone triggers a clear request to refresh the sheet.
+
+## CPU settings
+
+`threads`, `sequence_joining.threads` and `diversity.beta.diversity-n-jobs` retain their existing defaults and are now reflected in scheduler reservations. Some legacy commands have explicit fixed worker counts; those reservations also account for the tool's main thread where required. `--cores` must cover the largest requested local job. An undersized allocation fails instead of silently reducing an explicitly recorded setting.
+
+The phylogeny pipeline previously requested `auto` and could use the whole host. It now uses the explicit `threads` setting. This is a resource-policy correction and must be considered when comparing execution characteristics.
+
+## References and presets
+
+Presets contain scientific choices, not general guarantees for a sample type. Check read lengths, primers, metadata columns and filtering thresholds against the actual experiment. The default relative-abundance threshold is `0.000001`, inherited from current main; older RiboSnake releases used different defaults. Record the exact source revision and effective configuration when comparing results.
+
+Database URLs and some legacy tool requirements are not content locks. Preserve the resolved environment and database hashes for an accepted run. See [migration and validation](../docs/snakemake-9-migration.md) before treating a new runner as a production-qualified analysis.

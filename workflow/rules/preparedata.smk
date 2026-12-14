@@ -1,11 +1,16 @@
 rule data_prep:
     input:
-        config["metadata"],
+        metadata=config["metadata"],
+        reads=lambda wildcards: sorted(
+            str(path) for path in Path(config["input"]).glob("*.fastq.gz")
+        ),
     output:
-        metadata="config/pep/sample.tsv",
-        sample_info="config/pep/sample_info.txt",
+        metadata=SAMPLE_SHEET,
+        sample_info=SAMPLE_INFO,
     params:
         datatype=config["datatype"],
+        source=config["input"],
+        staging=config["data"],
     priority: 50
     log:
         "logs/data_prep.log",

@@ -1,0 +1,6 @@
+# Runner and test-helper versions. Scientific Conda environments are separate.
+snakemake[pep,reports]==9.27.2
+pandas==2.3.3
+peppy==0.40.8
+eido==0.2.6
+pygments==2.21.0

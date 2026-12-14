@@ -130,6 +130,7 @@ if (
             table="results/{date}/out/table-cluster-lengthfilter.qza",
             seq="results/{date}/out/seq-cluster-lengthfilter.qza",
             stats="results/{date}/out/dada2-stats.qza",
+        threads: config["threads"]
         params:
             trunc_len_f=config["dada2-paired"]["trunc-len-f"],
             trunc_len_r=config["dada2-paired"]["trunc-len-r"],
@@ -145,7 +146,9 @@ if (
                 "min-fold-parent-over-abundance"
             ],
             n_reads_learn=config["dada2-paired"]["n-reads-learn"],
-            threads=config["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads, config["threads"], "threads"
+            ),
         log:
             "logs/{date}/clustering/dada2.log",
         conda:
@@ -184,6 +187,7 @@ if (
             table="results/{date}/out/table-cluster-lengthfilter.qza",
             seq="results/{date}/out/seq-cluster-lengthfilter.qza",
             stats="results/{date}/out/dada2-stats.qza",
+        threads: config["threads"]
         params:
             trunc_len=config["dada2-single"]["trunc-len"],
             trim_left=config["dada2-single"]["trim-left"],
@@ -195,7 +199,9 @@ if (
                 "min-fold-parent-over-abundance"
             ],
             n_reads_learn=config["dada2-single"]["n-reads-learn"],
-            threads=config["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads, config["threads"], "threads"
+            ),
         log:
             "logs/{date}/clustering/dada2.log",
         conda:
@@ -333,7 +339,9 @@ if config["Modus"] == "vsearch" or config["Modus"] == "reduced":
             table="results/{date}/out/derep-table-nonhum.qza",
             human_hit="results/{date}/out/human.qza",
         params:
-            threads=config["threads"],
+            threads=lambda wildcards, threads: require_tool_threads(
+                threads, config["threads"], "threads"
+            ),
             perc_identity=config["filtering"]["perc-identity"],
             perc_query_aligned=config["filtering"]["perc-query-aligned"],
         threads: config["threads"]

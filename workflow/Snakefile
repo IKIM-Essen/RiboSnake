@@ -1,13 +1,15 @@
 # The main entry point of your workflow.
 # After configuring, running snakemake -n in a clone of this repository should successfully execute a dry-run of the workflow.
 
-from snakemake.utils import min_version
+from snakemake.utils import min_version, validate
 
-
-min_version("6.10.0")
+min_version("9.27.2")
 
 
 configfile: "config/config.yaml"
+
+
+validate(config, "schemas/config.schema.yaml")
 
 
 pepfile: config["pepfile"]
@@ -20,6 +22,7 @@ containerized: "containerization/my_container.sif"
 
 
 include: "rules/common.smk"
+include: "rules/validation.smk"
 include: "rules/preprocessing.smk"
 include: "rules/filtering.smk"
 include: "rules/qualitycontroll.smk"
@@ -72,6 +75,7 @@ if config["database"]["NCBI"]:
 
 
 rule all:
+    default_target: True
     input:
         expand(
             "results/{date}/{date}.tar.gz",

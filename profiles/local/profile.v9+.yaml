@@ -1,0 +1,6 @@
+# Supply --cores explicitly to match the CPU allocation available to this run.
+executor: local
+software-deployment-method:
+  - conda
+printshellcmds: true
+rerun-incomplete: true

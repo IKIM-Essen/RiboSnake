@@ -2,7 +2,6 @@ import os
 import sys
 import pandas as pd
 
-
 if "snakemake" in globals():
     sys.stderr = open(snakemake.log[0], "w")
 
@@ -13,15 +12,19 @@ def _normalize_column_names(frame):
     return frame
 
 
-def _resolve_path(inputs, candidates):
-    if isinstance(inputs, dict):
+def _resolve_path(inputs, candidates, position=0):
+    # Snakemake supplies a Namedlist: it is a list, but its named inputs must
+    # take precedence over their position in that list.
+    getter = getattr(inputs, "get", None)
+    if callable(getter):
         for candidate in candidates:
-            if candidate in inputs:
-                return str(inputs[candidate])
+            value = getter(candidate)
+            if value is not None:
+                return str(value)
     if isinstance(inputs, (list, tuple)):
-        if inputs:
-            return str(inputs[0])
-    if isinstance(inputs, str):
+        if len(inputs) > position:
+            return str(inputs[position])
+    if isinstance(inputs, str) and position == 0:
         return str(inputs)
     return None
 
@@ -29,7 +32,11 @@ def _resolve_path(inputs, candidates):
 def _read_table(path):
     if not path or not os.path.exists(path):
         raise FileNotFoundError(f"Expected input file not found: {path}")
-    return pd.read_csv(path, sep=None, engine="python")
+    # This validator checks identifiers and required paths, not scientific
+    # missing-value conventions. Preserve literal identifiers such as "NA".
+    return pd.read_csv(
+        path, sep=None, engine="python", dtype=str, keep_default_na=False
+    )
 
 
 def _check_duplicates(frame, label):
@@ -55,9 +62,12 @@ def _check_duplicates(frame, label):
 def _check_empty_values(frame, label):
     errors = []
     if frame.empty:
+        errors.append(f"{label} contains no sample rows")
         return errors
 
-    blank_mask = frame.apply(lambda col: col.astype(str).str.strip() == "")
+    blank_mask = frame.isna() | frame.apply(
+        lambda col: col.astype(str).str.strip() == ""
+    )
     if blank_mask.any().any():
         bad_rows = frame[blank_mask.any(axis=1)]
         errors.append(
@@ -65,9 +75,7 @@ def _check_empty_values(frame, label):
             + bad_rows.to_string(index=False)
         )
 
-    empty_columns = [
-        col for col in frame.columns if frame[col].astype(str).str.strip().eq("").all()
-    ]
+    empty_columns = [col for col in frame.columns if blank_mask[col].all()]
     if empty_columns:
         errors.append(f"{label} contains empty columns: " + ", ".join(empty_columns))
 
@@ -80,7 +88,7 @@ def main():
         inputs, ["sample_tsv", "sample.tsv", "metadata", "sample_metadata"]
     )
     sample_info_path = _resolve_path(
-        inputs, ["sample_info", "sample_info.txt", "sample_info_file"]
+        inputs, ["sample_info", "sample_info.txt", "sample_info_file"], position=1
     )
 
     if not sample_tsv_path:
