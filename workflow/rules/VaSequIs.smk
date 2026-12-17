@@ -929,6 +929,54 @@ rule table_compare_human:
             "--o-visualization {output.visual_woh} "
             "--verbose 2> {log}"
 
+rule filter_taxonomy:
+    input:
+        table="results/{date}/out/table-cluster-filtered.qza",
+        seq="results/{date}/out/seq-cluster-filtered.qza",
+        taxonomy="results/{date}/out/taxonomy.qza",
+    output:
+        table="results/{date}/out/table-taxa-filtered.qza",
+        seq="results/{date}/out/seq-taxa-filtered.qza",
+    log:
+        "logs/{date}/filtering/filter-taxonomy.log",
+    conda:
+        "../envs/qiime-only-env.yaml"
+    shell:
+        "qiime taxa filter-table "
+        "--i-table {input.table} "
+        "--i-taxonomy {input.taxonomy} "
+        "--p-exclude mitochondria,chloroplast "
+        "--o-filtered-table {output.table} "
+        "--verbose 2> {log} \n"
+        "qiime taxa filter-seqs "
+        "--i-sequences {input.seq} "
+        "--i-taxonomy {input.taxonomy} "
+        "--p-exclude mitochondria,chloroplast "
+        "--o-filtered-sequences {output.seq} "
+        "--verbose 2> {log} "
+
+rule phylogenetic_tree:
+    input:
+        "results/{date}/out/seq-taxa-filtered.qza",
+    output:
+        alignment="results/{date}/out/aligned-rep-seqs.qza",
+        masked_alignment="results/{date}/out/masked-aligned-rep-seqs.qza",
+        tree="results/{date}/visual/unrooted-tree.qza",
+        rooted_tree="results/{date}/visual/rooted-tree.qza",
+    log:
+        "logs/{date}/classification/phylogenetic-tree.log",
+    conda:
+        "../envs/qiime-only-env.yaml"
+    shell:
+        "qiime phylogeny align-to-tree-mafft-fasttree "
+        "--i-sequences {input} "
+        "--p-n-threads auto "
+        "--o-alignment {output.alignment} "
+        "--o-masked-alignment {output.masked_alignment} "
+        "--o-tree {output.tree} "
+        "--o-rooted-tree {output.rooted_tree} "
+        "--verbose 2> {log}"
+
 rule unzip_reports:
     input:
         "results/{date}/visual/paired-seqs.qzv",
@@ -993,6 +1041,8 @@ rule include_metadata:
 rule zip_report:
     input:
         "results/{date}/visual/table-cluster-lengthfilter.qzv",
+        "results/{date}/visual/rooted-tree.qza",
+        "results/{date}/out/table-taxa-filtered.qza",
         "results/{date}/visual/fastq_stats.qzv",
         "results/{date}/visual/allfilter.html",
         "results/{date}/visual/report/sep_sample.tar.gz",
