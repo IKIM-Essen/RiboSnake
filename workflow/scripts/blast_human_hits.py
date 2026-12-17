@@ -18,10 +18,10 @@ def _perc_coverage(end, start, query_len):
     return (float(end) - float(start) + 1) / float(query_len)
 
 
-chunks = list(snakemake.input)                            # noqa: F821
-out = snakemake.output[0]                                 # noqa: F821
-min_cov = float(snakemake.params.perc_query_aligned)      # noqa: F821
-log = open(snakemake.log[0], "w")                         # noqa: F821
+chunks = list(snakemake.input)  # noqa: F821
+out = snakemake.output[0]  # noqa: F821
+min_cov = float(snakemake.params.perc_query_aligned)  # noqa: F821
+log = open(snakemake.log[0], "w")  # noqa: F821
 
 hits = set()
 lines = 0
@@ -32,8 +32,7 @@ for path in chunks:
                 continue
             lines += 1
             query_id, subject_id, query_len, start, end = line.split("\t")
-            if _perc_coverage(end, start, query_len) >= min_cov \
-                    and subject_id != "*":
+            if _perc_coverage(end, start, query_len) >= min_cov and subject_id != "*":
                 hits.add(query_id)
 
 with open(out, "w") as o:
@@ -41,6 +40,9 @@ with open(out, "w") as o:
     for h in sorted(hits):
         o.write(f"{h}\n")
 
-print(f"{len(chunks)} chunk file(s), {lines} alignment(s), "
-      f"{len(hits)} sequence(s) above perc_query_aligned={min_cov}", file=log)
+print(
+    f"{len(chunks)} chunk file(s), {lines} alignment(s), "
+    f"{len(hits)} sequence(s) above perc_query_aligned={min_cov}",
+    file=log,
+)
 log.close()
