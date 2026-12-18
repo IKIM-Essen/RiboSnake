@@ -15,14 +15,17 @@ pepfile: config["pepfile"]
 
 report: "report/workflow.rst"
 
-  
+
 containerized: "containerization/my_container.sif"
+
+
 # envvars: "Q2CLI_CACHE_DIR"
 
 if config["Modus"] == "VaSequIs":
 
     include: "rules/common.smk"
     include: "rules/VaSequIs.smk"
+
 
 if config["include-data-prep"]:
 

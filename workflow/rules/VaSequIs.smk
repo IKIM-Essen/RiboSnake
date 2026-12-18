@@ -58,7 +58,7 @@ rule import_ref_genome:
         "2> {log} "
 
 
-#rule get_SILVA:
+# rule get_SILVA:
 #    output:
 #        seq="resources/ref-seqs.qza",
 #        tax="resources/ref-taxa.qza",
@@ -404,7 +404,7 @@ rule split_query_fasta:
         temp(
             expand(
                 "results/{{date}}/out/blast_human/chunk_{i}.fasta",
-                    i=range(BLAST_CHUNKS)
+                i=range(BLAST_CHUNKS)
             )
         ),
     log:
@@ -734,13 +734,13 @@ rule separate_samples:
 
 rule compress_samples:
     input:
-        "results/{date}/visual/report/sep_sample"
+        "results/{date}/visual/report/sep_sample",
     output:
         report(
             "results/{date}/visual/report/sep_sample.tar.gz",
             caption="../report/all-filter.rst",
             category="1. Abundances",
-        )
+        ),
     log:
         "logs/{date}/outputs/separate-samples.log",
     conda:
