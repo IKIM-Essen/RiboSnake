@@ -9,20 +9,21 @@ container and load QIIME2 just to copy one file out. That call failed on
 2026-09-15 (job 172048) after three and a half hours of pipeline -- an
 expensive way to find out, and a whole class of failure this avoids.
 """
+
 import shutil
 import zipfile
 
-src = snakemake.input[0]                      # noqa: F821
-dst = snakemake.output[0]                     # noqa: F821
+src = snakemake.input[0]  # noqa: F821
+dst = snakemake.output[0]  # noqa: F821
 
-with open(snakemake.log[0], "w") as log:      # noqa: F821
+with open(snakemake.log[0], "w") as log:  # noqa: F821
     with zipfile.ZipFile(src) as z:
-        names = [n for n in z.namelist()
-                 if n.endswith("data/dna-sequences.fasta")]
+        names = [n for n in z.namelist() if n.endswith("data/dna-sequences.fasta")]
         if len(names) != 1:
             raise RuntimeError(
                 f"expected exactly one data/dna-sequences.fasta in {src}, "
-                f"found {len(names)}: {names[:5]}")
+                f"found {len(names)}: {names[:5]}"
+            )
         print(f"reading {names[0]} from {src}", file=log)
         with z.open(names[0]) as f, open(dst, "wb") as out:
             shutil.copyfileobj(f, out)

@@ -14,6 +14,7 @@ rule get_database:
         "wget -O ref-genome.fna.gz {params.genomic}; "
         #"wget -O filtering-database.tgz {params.kraken}; "
 
+
 rule unzip_ref_gen:
     input:
         "resources/ref-genome.fna.gz",
@@ -26,6 +27,7 @@ rule unzip_ref_gen:
     shell:
         "gzip -dc {input} > {output} 2> {log}; "
 
+
 rule lower_to_upper:
     input:
         "resources/ref-genome.fna",
@@ -37,6 +39,7 @@ rule lower_to_upper:
         "../envs/python.yaml"
     script:
         "../scripts/lower_to_upper_fasta.py"
+
 
 rule import_ref_genome:
     input:
@@ -54,7 +57,8 @@ rule import_ref_genome:
         "--type 'FeatureData[Sequence]' "
         "2> {log} "
 
-#rule get_SILVA:
+
+# rule get_SILVA:
 #    output:
 #        seq="resources/ref-seqs.qza",
 #        tax="resources/ref-taxa.qza",
@@ -69,6 +73,7 @@ rule import_ref_genome:
 #        "cd resources; "
 #        "wget -O ref-seqs.qza {params.seq}; "
 #        "wget -O ref-taxa.qza {params.tax}; "
+
 
 rule read_samples:
     input:
@@ -90,6 +95,7 @@ rule read_samples:
         "--input-format CasavaOneEightSingleLanePerSampleDirFmt "
         "--output-path {output} "
         "2> {log} "
+
 
 rule trim_paired:
     input:
@@ -143,6 +149,7 @@ rule trim_paired:
         fi
         """
 
+
 rule join_ends:
     input:
         "results/{date}/out/trimmed-seqs.qza",
@@ -172,6 +179,7 @@ rule join_ends:
         "--o-merged-sequences {output} "
         "--verbose 2> {log}"
 
+
 rule fastq_score:
     input:
         "results/{date}/out/joined-seqs.qza",
@@ -196,6 +204,7 @@ rule fastq_score:
         "--o-filtered-sequences {output.filtering} "
         "--o-filter-stats {output.stats} "
         "--verbose 2> {log}"
+
 
 rule chimera_filtering:
     input:
@@ -229,6 +238,7 @@ rule chimera_filtering:
         "--o-filtered-data {output.seqs} "
         "--verbose 2> {log}"
 
+
 rule unzip_frequency_chimera:
     input:
         "results/{date}/out/table-nonchimeric-wo-borderline.qzv",
@@ -240,6 +250,7 @@ rule unzip_frequency_chimera:
         "../envs/python.yaml"
     script:
         "../scripts/rename_qzv.py"
+
 
 rule filter_seq_length:
     input:
@@ -266,6 +277,7 @@ rule filter_seq_length:
         "--o-filtered-table {output.table} "
         "--verbose 2> {log}"
 
+
 rule visualize_beforeChimera:
     input:
         "results/{date}/out/table-nonchimeric-wo-borderline.qza",
@@ -281,6 +293,7 @@ rule visualize_beforeChimera:
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
+
 rule abundance_frequency:
     input:
         "results/{date}/visual/table-cluster-lengthfilter.qzv",
@@ -295,6 +308,7 @@ rule abundance_frequency:
         "../envs/python.yaml"
     script:
         "../scripts/relative_abundance.py"
+
 
 rule filter_frequency:
     input:
@@ -322,6 +336,7 @@ rule filter_frequency:
         "--p-no-exclude-ids "
         "--o-filtered-data {output.seqs} "
         "--verbose 2> {log} "
+
 
 # --- filter_human: chunked, indexed BLAST -----------------------------------
 # Replaces the single `qiime quality-control exclude-seqs` call, which always
@@ -386,8 +401,12 @@ rule split_query_fasta:
     input:
         "results/{date}/out/blast_human/query.fasta",
     output:
-        temp(expand("results/{{date}}/out/blast_human/chunk_{i}.fasta",
-                    i=range(BLAST_CHUNKS))),
+        temp(
+            expand(
+                "results/{{date}}/out/blast_human/chunk_{i}.fasta",
+                i=range(BLAST_CHUNKS)
+            )
+        ),
     log:
         "logs/{date}/filtering/split-query.log",
     conda:
@@ -424,8 +443,7 @@ rule blast_human_chunk:
 
 rule human_hit_ids:
     input:
-        expand("results/{{date}}/out/blast_human/chunk_{i}.tsv",
-               i=range(BLAST_CHUNKS)),
+        expand("results/{{date}}/out/blast_human/chunk_{i}.tsv", i=range(BLAST_CHUNKS)),
     output:
         "results/{date}/out/blast_human/human-ids.tsv",
     params:
@@ -496,6 +514,7 @@ rule dereplication:
         "--o-dereplicated-sequences {output.seqs} "
         "--verbose 2> {log}"
 
+
 rule de_novo_clustering:
     input:
         table="results/{date}/out/derep-table-nonhum.qza",
@@ -519,6 +538,7 @@ rule de_novo_clustering:
         "--o-clustered-table {output.table} "
         "--o-clustered-sequences {output.seqs} "
         "--verbose 2> {log}"
+
 
 rule classification:
     input:
@@ -554,6 +574,7 @@ rule classification:
         "--o-search-results {output.search} "
         "--verbose 2> {log} "
 
+
 rule visualise_table:
     input:
         "results/{date}/out/table-cluster-lengthfilter.qza",
@@ -569,6 +590,7 @@ rule visualise_table:
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
+
 rule visualize_trimmed:
     input:
         "results/{date}/out/trimmed-seqs.qza",
@@ -583,6 +605,7 @@ rule visualize_trimmed:
         "--i-data {input} "
         "--o-visualization {output} "
         "--verbose 2> {log}"
+
 
 rule taxa_collapse:
     input:
@@ -602,6 +625,7 @@ rule taxa_collapse:
         "--o-collapsed-table {output} "
         "--verbose 2> {log} "
 
+
 rule relative_collapsed_taxa:
     input:
         "results/{date}/out/taxa_collapsed.qza",
@@ -617,6 +641,7 @@ rule relative_collapsed_taxa:
         "--o-relative-frequency-table {output} "
         "--verbose 2> {log} "
 
+
 rule export_taxa_collapsed_relative:
     input:
         "results/{date}/out/taxa_collapsed_relative.qza",
@@ -631,6 +656,7 @@ rule export_taxa_collapsed_relative:
         "--input-path {input} "
         "--output-path {output} "
         "2> {log}"
+
 
 rule convert_taxa_collapsed_relative_tsv:
     input:
@@ -654,6 +680,7 @@ rule convert_taxa_collapsed_relative_tsv:
         "--to-tsv --header-key taxonomy "
         "2>> {log}"
 
+
 rule export_taxa_collapsed_absolute:
     input:
         "results/{date}/out/taxa_collapsed.qza",
@@ -668,6 +695,7 @@ rule export_taxa_collapsed_absolute:
         "--input-path {input} "
         "--output-path {output} "
         "2> {log}"
+
 
 rule convert_taxa_collapsed_absolute_tsv:
     input:
@@ -689,6 +717,7 @@ rule convert_taxa_collapsed_absolute_tsv:
         "--to-tsv --header-key taxonomy "
         "2> {log}"
 
+
 rule separate_samples:
     input:
         abs="results/{date}/visual/report/taxa_collapsed_absolute.tsv",
@@ -705,13 +734,13 @@ rule separate_samples:
 
 rule compress_samples:
     input:
-        "results/{date}/visual/report/sep_sample"
+        "results/{date}/visual/report/sep_sample",
     output:
         report(
             "results/{date}/visual/report/sep_sample.tar.gz",
             caption="../report/all-filter.rst",
             category="1. Abundances",
-        )
+        ),
     log:
         "logs/{date}/outputs/separate-samples.log",
     conda:
@@ -737,6 +766,7 @@ rule visualize_samples:
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
+
 rule unzip_samples:
     input:
         "results/{date}/visual/paired-seqs.qzv",
@@ -748,6 +778,7 @@ rule unzip_samples:
         "../envs/python.yaml"
     script:
         "../scripts/rename_qzv.py"
+
 
 rule visualize_joined:
     input:
@@ -764,6 +795,7 @@ rule visualize_joined:
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
+
 rule visualise_fastq:
     input:
         "results/{date}/out/demux-paired-end.qza",
@@ -778,6 +810,7 @@ rule visualise_fastq:
         "--i-sequences {input} "
         "--o-visualization {output} "
         "--verbose 2> {log}"
+
 
 rule demux_stats:
     input:
@@ -794,6 +827,7 @@ rule demux_stats:
         "--o-visualization {output} "
         "--verbose 2> {log}"
 
+
 rule unzip_frequency_length:
     input:
         "results/{date}/visual/table-cluster-lengthfilter.qzv",
@@ -806,6 +840,7 @@ rule unzip_frequency_length:
     script:
         "../scripts/rename_qzv.py"
 
+
 rule frequency_after_abundancefilter:
     input:
         "results/{date}/visual/frequency_unzipped",
@@ -817,6 +852,7 @@ rule frequency_after_abundancefilter:
         "../envs/python.yaml"
     script:
         "../scripts/extract_significance.py"
+
 
 rule visualise_afterab:
     input:
@@ -833,6 +869,7 @@ rule visualise_afterab:
         "--o-visualization {output} "
         "--verbose 2> {log} "
 
+
 rule unzip_frequency:
     input:
         "results/{date}/visual/table-cluster-filtered.qzv",
@@ -844,6 +881,7 @@ rule unzip_frequency:
         "../envs/python.yaml"
     script:
         "../scripts/rename_qzv.py"
+
 
 rule unzip_joined:
     input:
@@ -857,6 +895,7 @@ rule unzip_joined:
     script:
         "../scripts/rename_qzv.py"
 
+
 rule unzip_trimmed:
     input:
         "results/{date}/visual/trimmed-seqs.qzv",
@@ -868,6 +907,7 @@ rule unzip_trimmed:
         "../envs/python.yaml"
     script:
         "../scripts/rename_qzv.py"
+
 
 rule hum_filter_difference:
     input:
@@ -883,6 +923,7 @@ rule hum_filter_difference:
         "../envs/python.yaml"
     script:
         "../scripts/sample_freq_difference.py"
+
 
 rule all_filter:
     input:
@@ -908,26 +949,78 @@ rule all_filter:
     script:
         "../scripts/complete_filter.py"
 
+
 rule table_compare_human:
-        input:
-            table_wh="results/{date}/out/derepl-table.qza",
-            table_woh="results/{date}/out/derep-table-nonhum.qza",
-        output:
-            visual_wh="results/{date}/visual/table-whuman.qzv",
-            visual_woh="results/{date}/visual/table-wohuman.qzv",
-        log:
-            "logs/{date}/visualisation/table-compare-human.log",
-        conda:
-            "../envs/qiime-only-env.yaml"
-        shell:
-            "qiime feature-table summarize "
-            "--i-table {input.table_wh} "
-            "--o-visualization {output.visual_wh} "
-            "--verbose 2> {log} \n"
-            "qiime feature-table summarize "
-            "--i-table {input.table_woh} "
-            "--o-visualization {output.visual_woh} "
-            "--verbose 2> {log}"
+    input:
+        table_wh="results/{date}/out/derepl-table.qza",
+        table_woh="results/{date}/out/derep-table-nonhum.qza",
+    output:
+        visual_wh="results/{date}/visual/table-whuman.qzv",
+        visual_woh="results/{date}/visual/table-wohuman.qzv",
+    log:
+        "logs/{date}/visualisation/table-compare-human.log",
+    conda:
+        "../envs/qiime-only-env.yaml"
+    shell:
+        "qiime feature-table summarize "
+        "--i-table {input.table_wh} "
+        "--o-visualization {output.visual_wh} "
+        "--verbose 2> {log} \n"
+        "qiime feature-table summarize "
+        "--i-table {input.table_woh} "
+        "--o-visualization {output.visual_woh} "
+        "--verbose 2> {log}"
+
+
+rule filter_taxonomy:
+    input:
+        table="results/{date}/out/table-cluster-filtered.qza",
+        seq="results/{date}/out/seq-cluster-filtered.qza",
+        taxonomy="results/{date}/out/taxonomy.qza",
+    output:
+        table="results/{date}/out/table-taxa-filtered.qza",
+        seq="results/{date}/out/seq-taxa-filtered.qza",
+    log:
+        "logs/{date}/filtering/filter-taxonomy.log",
+    conda:
+        "../envs/qiime-only-env.yaml"
+    shell:
+        "qiime taxa filter-table "
+        "--i-table {input.table} "
+        "--i-taxonomy {input.taxonomy} "
+        "--p-exclude mitochondria,chloroplast "
+        "--o-filtered-table {output.table} "
+        "--verbose 2> {log} \n"
+        "qiime taxa filter-seqs "
+        "--i-sequences {input.seq} "
+        "--i-taxonomy {input.taxonomy} "
+        "--p-exclude mitochondria,chloroplast "
+        "--o-filtered-sequences {output.seq} "
+        "--verbose 2> {log} "
+
+
+rule phylogenetic_tree:
+    input:
+        "results/{date}/out/seq-taxa-filtered.qza",
+    output:
+        alignment="results/{date}/out/aligned-rep-seqs.qza",
+        masked_alignment="results/{date}/out/masked-aligned-rep-seqs.qza",
+        tree="results/{date}/visual/unrooted-tree.qza",
+        rooted_tree="results/{date}/visual/rooted-tree.qza",
+    log:
+        "logs/{date}/classification/phylogenetic-tree.log",
+    conda:
+        "../envs/qiime-only-env.yaml"
+    shell:
+        "qiime phylogeny align-to-tree-mafft-fasttree "
+        "--i-sequences {input} "
+        "--p-n-threads auto "
+        "--o-alignment {output.alignment} "
+        "--o-masked-alignment {output.masked_alignment} "
+        "--o-tree {output.tree} "
+        "--o-rooted-tree {output.rooted_tree} "
+        "--verbose 2> {log}"
+
 
 rule unzip_reports:
     input:
@@ -944,6 +1037,7 @@ rule unzip_reports:
         "../envs/python.yaml"
     script:
         "../scripts/rename_qzv.py"
+
 
 rule report_files:
     input:
@@ -974,6 +1068,7 @@ rule report_files:
     script:
         "../scripts/extract_reports.py"
 
+
 rule include_metadata:
     input:
         "config/pep/sample.tsv",
@@ -990,9 +1085,12 @@ rule include_metadata:
     shell:
         "cp {input} {output}"
 
+
 rule zip_report:
     input:
         "results/{date}/visual/table-cluster-lengthfilter.qzv",
+        "results/{date}/visual/rooted-tree.qza",
+        "results/{date}/out/table-taxa-filtered.qza",
         "results/{date}/visual/fastq_stats.qzv",
         "results/{date}/visual/allfilter.html",
         "results/{date}/visual/report/sep_sample.tar.gz",
@@ -1022,6 +1120,7 @@ rule zip_report:
         echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Finished zip_report for {wildcards.date}"
         """
 
+
 rule snakemake_report:
     input:
         "results/{date}/visual/unzipped",
@@ -1041,6 +1140,7 @@ rule snakemake_report:
         "snakemake --profile '' --nolock --report {output} "
         "{params.for_testing} "
         "> {log} 2>&1"
+
 
 rule concatenate_logs:
     input:

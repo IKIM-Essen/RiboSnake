@@ -39,6 +39,7 @@ df = pd.DataFrame(
 )
 df = df.T
 
+
 # Function to create an interactive plot for each bacterial species
 def create_interactive_plot(index):
     # Get the row corresponding to the index
